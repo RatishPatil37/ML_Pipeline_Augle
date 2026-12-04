@@ -9,6 +9,9 @@ from typing import Any
 import chromadb
 import requests
 from chromadb.utils import embedding_functions
+from dotenv import load_dotenv
+
+load_dotenv()
 
 
 def load_coco_and_metrics(

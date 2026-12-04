@@ -26,9 +26,8 @@ pip install -r requirements.txt
 # 2. Install Playwright Chromium browser
 python -m playwright install chromium
 
-# 3. Optional: Configure LLM credentials for the RAG Auditor
-# Primary (Google Gemini API):
-#   set GEMINI_API_KEY=your_key_here
+# 3. Optional: Configure LLM credentials via .env (see .env.example)
+# Copy .env.example to .env and add your GEMINI_API_KEY (for Gemini 3.5 Flash-Lite).
 # Fallback (local Ollama — no paid API key required):
 #   Ensure Ollama is running on http://localhost:11434 (e.g. llama3.1:8b-instruct-q5_K_M)
 ```
