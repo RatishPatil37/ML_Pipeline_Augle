@@ -1,0 +1,97 @@
+{
+  "total_images": 165,
+  "total_annotations": 154,
+  "annotation_coverage_pct": 93.33,
+  "mean_confidence": 0.5791,
+  "min_confidence": 0.294,
+  "mean_area_pct": 33.17,
+  "low_confidence_count": 7,
+  "aspect_outlier_count": 1,
+  "tiny_box_count_under_1pct": 8,
+  "low_confidence_samples": [
+    {
+      "image_id": 19,
+      "file_name": "exercise_0019.jpg",
+      "score": 0.294
+    },
+    {
+      "image_id": 68,
+      "file_name": "exercise_0068.jpg",
+      "score": 0.3466
+    },
+    {
+      "image_id": 74,
+      "file_name": "exercise_0074.jpg",
+      "score": 0.3227
+    },
+    {
+      "image_id": 127,
+      "file_name": "exercise_0127.jpg",
+      "score": 0.3437
+    },
+    {
+      "image_id": 143,
+      "file_name": "exercise_0143.jpg",
+      "score": 0.317
+    },
+    {
+      "image_id": 146,
+      "file_name": "exercise_0146.jpg",
+      "score": 0.3052
+    },
+    {
+      "image_id": 148,
+      "file_name": "exercise_0148.jpg",
+      "score": 0.3477
+    }
+  ],
+  "aspect_outliers": [
+    {
+      "image_id": 19,
+      "file_name": "exercise_0019.jpg",
+      "aspect_h_over_w": 0.1
+    }
+  ],
+  "tiny_boxes": [
+    {
+      "image_id": 16,
+      "file_name": "exercise_0016.jpg",
+      "area_pct": 0.835
+    },
+    {
+      "image_id": 127,
+      "file_name": "exercise_0127.jpg",
+      "area_pct": 0.528
+    },
+    {
+      "image_id": 128,
+      "file_name": "exercise_0128.jpg",
+      "area_pct": 0.816
+    },
+    {
+      "image_id": 132,
+      "file_name": "exercise_0132.jpg",
+      "area_pct": 0.915
+    },
+    {
+      "image_id": 134,
+      "file_name": "exercise_0134.jpg",
+      "area_pct": 0.654
+    },
+    {
+      "image_id": 143,
+      "file_name": "exercise_0143.jpg",
+      "area_pct": 0.218
+    },
+    {
+      "image_id": 146,
+      "file_name": "exercise_0146.jpg",
+      "area_pct": 0.1
+    },
+    {
+      "image_id": 157,
+      "file_name": "exercise_0157.jpg",
+      "area_pct": 0.351
+    }
+  ]
+}

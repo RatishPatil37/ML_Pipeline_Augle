@@ -1,0 +1,6 @@
+{"epoch": 1, "train_loss": 0.65534, "val_loss": 0.7453, "val_iou": 0.30097, "lr": 0.001}
+{"epoch": 2, "train_loss": 0.61311, "val_loss": 0.76095, "val_iou": 0.29407, "lr": 0.001}
+{"epoch": 3, "train_loss": 0.61589, "val_loss": 0.76092, "val_iou": 0.29406, "lr": 0.001}
+{"epoch": 4, "train_loss": 0.5998, "val_loss": 0.71251, "val_iou": 0.32466, "lr": 0.0005}
+{"epoch": 5, "train_loss": 0.59388, "val_loss": 0.69448, "val_iou": 0.33954, "lr": 0.0005}
+{"epoch": 6, "train_loss": 0.59658, "val_loss": 0.72823, "val_iou": 0.3135, "lr": 0.0005}

@@ -1,0 +1,57 @@
+[
+  {
+    "image_id": 4,
+    "file_name": "exercise_0004.jpg",
+    "reason": "no_person_detected"
+  },
+  {
+    "image_id": 9,
+    "file_name": "exercise_0009.jpg",
+    "reason": "no_person_detected"
+  },
+  {
+    "image_id": 20,
+    "file_name": "exercise_0020.jpg",
+    "reason": "no_person_detected"
+  },
+  {
+    "image_id": 21,
+    "file_name": "exercise_0021.jpg",
+    "reason": "no_person_detected"
+  },
+  {
+    "image_id": 100,
+    "file_name": "exercise_0100.jpg",
+    "reason": "no_person_detected"
+  },
+  {
+    "image_id": 142,
+    "file_name": "exercise_0142.jpg",
+    "reason": "no_person_detected"
+  },
+  {
+    "image_id": 144,
+    "file_name": "exercise_0144.jpg",
+    "reason": "no_person_detected"
+  },
+  {
+    "image_id": 145,
+    "file_name": "exercise_0145.jpg",
+    "reason": "no_person_detected"
+  },
+  {
+    "image_id": 147,
+    "file_name": "exercise_0147.jpg",
+    "reason": "no_person_detected"
+  },
+  {
+    "image_id": 149,
+    "file_name": "exercise_0149.jpg",
+    "reason": "no_person_detected"
+  },
+  {
+    "image_id": 156,
+    "file_name": "exercise_0156.jpg",
+    "reason": "no_person_detected"
+  }
+]

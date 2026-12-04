@@ -1,0 +1,3500 @@
+{
+  "info": {
+    "description": "Exercising Person Detection Dataset (Playwright + Grounding DINO)",
+    "version": "1.0"
+  },
+  "licenses": [
+    {
+      "id": 1,
+      "name": "Wikimedia Commons / Dataset License",
+      "url": ""
+    }
+  ],
+  "categories": [
+    {
+      "id": 1,
+      "name": "person",
+      "supercategory": "human"
+    }
+  ],
+  "images": [
+    {
+      "id": 1,
+      "file_name": "exercise_0001.jpg",
+      "width": 5472,
+      "height": 3648,
+      "source_url": "local://exercise_0001.jpg",
+      "category_tag": "cached"
+    },
+    {
+      "id": 2,
+      "file_name": "exercise_0002.jpg",
+      "width": 5472,
+      "height": 3648,
+      "source_url": "local://exercise_0002.jpg",
+      "category_tag": "cached"
+    },
+    {
+      "id": 3,
+      "file_name": "exercise_0003.jpg",
+      "width": 5472,
+      "height": 3648,
+      "source_url": "local://exercise_0003.jpg",
+      "category_tag": "cached"
+    },
+    {
+      "id": 4,
+      "file_name": "exercise_0004.jpg",
+      "width": 2211,
+      "height": 592,
+      "source_url": "local://exercise_0004.jpg",
+      "category_tag": "cached"
+    },
+    {
+      "id": 5,
+      "file_name": "exercise_0005.jpg",
+      "width": 900,
+      "height": 1253,
+      "source_url": "local://exercise_0005.jpg",
+      "category_tag": "cached"
+    },
+    {
+      "id": 6,
+      "file_name": "exercise_0006.jpg",
+      "width": 1280,
+      "height": 853,
+      "source_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1b/92nd_Military_Police_Company_Crossfit_Competition_%288770089%29.jpg/1280px-92nd_Military_Police_Company_Crossfit_Competition_%288770089%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=gallery&utm_content=thumbnail",
+      "category_tag": "Weight_training"
+    },
+    {
+      "id": 7,
+      "file_name": "exercise_0007.jpg",
+      "width": 1280,
+      "height": 853,
+      "source_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c4/92nd_Military_Police_Company_Crossfit_Competition_%288770090%29.jpg/1280px-92nd_Military_Police_Company_Crossfit_Competition_%288770090%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=gallery&utm_content=thumbnail",
+      "category_tag": "Weight_training"
+    },
+    {
+      "id": 8,
+      "file_name": "exercise_0008.jpg",
+      "width": 1280,
+      "height": 853,
+      "source_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/48/92nd_Military_Police_Company_Crossfit_Competition_%288770091%29.jpg/1280px-92nd_Military_Police_Company_Crossfit_Competition_%288770091%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=gallery&utm_content=thumbnail",
+      "category_tag": "Weight_training"
+    },
+    {
+      "id": 9,
+      "file_name": "exercise_0009.jpg",
+      "width": 1280,
+      "height": 343,
+      "source_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f1/A_squat_safety_bar.jpg/1280px-A_squat_safety_bar.jpg?utm_source=commons.wikimedia.org&utm_campaign=gallery&utm_content=thumbnail",
+      "category_tag": "Weight_training"
+    },
+    {
+      "id": 10,
+      "file_name": "exercise_0010.jpg",
+      "width": 1280,
+      "height": 1782,
+      "source_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e0/A_turkish_wrestler_lifts_girya.jpg/1280px-A_turkish_wrestler_lifts_girya.jpg?utm_source=commons.wikimedia.org&utm_campaign=gallery&utm_content=thumbnail",
+      "category_tag": "Weight_training"
+    },
+    {
+      "id": 11,
+      "file_name": "exercise_0011.jpg",
+      "width": 1280,
+      "height": 808,
+      "source_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/30/Adelmo.deBBSpecial.seitheben.png/1280px-Adelmo.deBBSpecial.seitheben.png?utm_source=commons.wikimedia.org&utm_campaign=gallery&utm_content=thumbnail",
+      "category_tag": "Weight_training"
+    },
+    {
+      "id": 12,
+      "file_name": "exercise_0012.jpg",
+      "width": 1280,
+      "height": 1707,
+      "source_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/47/Amanda_Fran%C3%A7ozo_At_The_Runner_Sports-5.jpg/1280px-Amanda_Fran%C3%A7ozo_At_The_Runner_Sports-5.jpg?utm_source=commons.wikimedia.org&utm_campaign=gallery&utm_content=thumbnail",
+      "category_tag": "Weight_training"
+    },
+    {
+      "id": 13,
+      "file_name": "exercise_0013.jpg",
+      "width": 1280,
+      "height": 1707,
+      "source_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1e/Amanda_Fran%C3%A7ozo_At_The_Runner_Sports-6.jpg/1280px-Amanda_Fran%C3%A7ozo_At_The_Runner_Sports-6.jpg?utm_source=commons.wikimedia.org&utm_campaign=gallery&utm_content=thumbnail",
+      "category_tag": "Weight_training"
+    },
+    {
+      "id": 14,
+      "file_name": "exercise_0014.jpg",
+      "width": 1280,
+      "height": 1707,
+      "source_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4f/Amanda_Fran%C3%A7ozo_At_The_Runner_Sports-8.jpg/1280px-Amanda_Fran%C3%A7ozo_At_The_Runner_Sports-8.jpg?utm_source=commons.wikimedia.org&utm_campaign=gallery&utm_content=thumbnail",
+      "category_tag": "Weight_training"
+    },
+    {
+      "id": 15,
+      "file_name": "exercise_0015.jpg",
+      "width": 1280,
+      "height": 1280,
+      "source_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ca/AppIcon_512x512.png/1280px-AppIcon_512x512.png?utm_source=commons.wikimedia.org&utm_campaign=gallery&utm_content=thumbnail",
+      "category_tag": "Weight_training"
+    },
+    {
+      "id": 16,
+      "file_name": "exercise_0016.jpg",
+      "width": 1280,
+      "height": 960,
+      "source_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/01/Association_of_Oldtime_Barbell_%26_Strongmen_Reunion_poster_sign.jpg/1280px-Association_of_Oldtime_Barbell_%26_Strongmen_Reunion_poster_sign.jpg?utm_source=commons.wikimedia.org&utm_campaign=gallery&utm_content=thumbnail",
+      "category_tag": "Weight_training"
+    },
+    {
+      "id": 17,
+      "file_name": "exercise_0017.jpg",
+      "width": 1280,
+      "height": 1920,
+      "source_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/38/Athlete_after_training.jpg/1280px-Athlete_after_training.jpg?utm_source=commons.wikimedia.org&utm_campaign=gallery&utm_content=thumbnail",
+      "category_tag": "Weight_training"
+    },
+    {
+      "id": 18,
+      "file_name": "exercise_0018.jpg",
+      "width": 1280,
+      "height": 1917,
+      "source_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/14/Attractive_man_lifting_dumbbell_weight_for_exercise_in_fitness_gym.jpg/1280px-Attractive_man_lifting_dumbbell_weight_for_exercise_in_fitness_gym.jpg?utm_source=commons.wikimedia.org&utm_campaign=gallery&utm_content=thumbnail",
+      "category_tag": "Weight_training"
+    },
+    {
+      "id": 19,
+      "file_name": "exercise_0019.jpg",
+      "width": 1280,
+      "height": 600,
+      "source_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/df/Barbell_pad_%28cropped%29.jpg/1280px-Barbell_pad_%28cropped%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=gallery&utm_content=thumbnail",
+      "category_tag": "Weight_training"
+    },
+    {
+      "id": 20,
+      "file_name": "exercise_0020.jpg",
+      "width": 1280,
+      "height": 1707,
+      "source_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/32/Barbell_pad_back_squat.jpg/1280px-Barbell_pad_back_squat.jpg?utm_source=commons.wikimedia.org&utm_campaign=gallery&utm_content=thumbnail",
+      "category_tag": "Weight_training"
+    },
+    {
+      "id": 21,
+      "file_name": "exercise_0021.jpg",
+      "width": 1280,
+      "height": 960,
+      "source_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b6/Barbell_pad.jpg/1280px-Barbell_pad.jpg?utm_source=commons.wikimedia.org&utm_campaign=gallery&utm_content=thumbnail",
+      "category_tag": "Weight_training"
+    },
+    {
+      "id": 22,
+      "file_name": "exercise_0022.jpg",
+      "width": 1280,
+      "height": 1935,
+      "source_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/16/Beim_Training.jpg/1280px-Beim_Training.jpg?utm_source=commons.wikimedia.org&utm_campaign=gallery&utm_content=thumbnail",
+      "category_tag": "Weight_training"
+    },
+    {
+      "id": 23,
+      "file_name": "exercise_0023.jpg",
+      "width": 1280,
+      "height": 671,
+      "source_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/98/Bybon%27s_stone_inscription_%28cropped%29.jpg/1280px-Bybon%27s_stone_inscription_%28cropped%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=gallery&utm_content=thumbnail",
+      "category_tag": "Weight_training"
+    },
+    {
+      "id": 24,
+      "file_name": "exercise_0024.jpg",
+      "width": 1280,
+      "height": 1280,
+      "source_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4e/CableMachinePushdown.JPG/1280px-CableMachinePushdown.JPG?utm_source=commons.wikimedia.org&utm_campaign=gallery&utm_content=thumbnail",
+      "category_tag": "Weight_training"
+    },
+    {
+      "id": 25,
+      "file_name": "exercise_0025.jpg",
+      "width": 1280,
+      "height": 1024,
+      "source_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5e/Chef_Robert_Irvine%2C_45_SW_Patrick_AFB_Visit_%2819982044880%29.jpg/1280px-Chef_Robert_Irvine%2C_45_SW_Patrick_AFB_Visit_%2819982044880%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=gallery&utm_content=thumbnail",
+      "category_tag": "Weight_training"
+    },
+    {
+      "id": 26,
+      "file_name": "exercise_0026.jpg",
+      "width": 1280,
+      "height": 852,
+      "source_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/25/ChimoBarro.JPG/1280px-ChimoBarro.JPG?utm_source=commons.wikimedia.org&utm_campaign=gallery&utm_content=thumbnail",
+      "category_tag": "Weight_training"
+    },
+    {
+      "id": 27,
+      "file_name": "exercise_0027.jpg",
+      "width": 1280,
+      "height": 1593,
+      "source_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/24/Close-grip-ez-bar-curl-1.png/1280px-Close-grip-ez-bar-curl-1.png?utm_source=commons.wikimedia.org&utm_campaign=gallery&utm_content=thumbnail",
+      "category_tag": "Weight_training"
+    },
+    {
+      "id": 28,
+      "file_name": "exercise_0028.jpg",
+      "width": 1280,
+      "height": 1917,
+      "source_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ad/Close-up_Hand_holding_dumbbell_in_gym.jpg/1280px-Close-up_Hand_holding_dumbbell_in_gym.jpg?utm_source=commons.wikimedia.org&utm_campaign=gallery&utm_content=thumbnail",
+      "category_tag": "Weight_training"
+    },
+    {
+      "id": 29,
+      "file_name": "exercise_0029.jpg",
+      "width": 1280,
+      "height": 1580,
+      "source_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c5/Cooperative_calisthenics_climbing_wall.jpg/1280px-Cooperative_calisthenics_climbing_wall.jpg?utm_source=commons.wikimedia.org&utm_campaign=gallery&utm_content=thumbnail",
+      "category_tag": "Weight_training"
+    },
+    {
+      "id": 30,
+      "file_name": "exercise_0030.jpg",
+      "width": 1280,
+      "height": 828,
+      "source_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0b/Cooperative_calisthenics_climbing_wall.webp/1280px-Cooperative_calisthenics_climbing_wall.webp?utm_source=commons.wikimedia.org&utm_campaign=gallery&utm_content=thumbnail",
+      "category_tag": "Weight_training"
+    },
+    {
+      "id": 31,
+      "file_name": "exercise_0031.jpg",
+      "width": 1280,
+      "height": 853,
+      "source_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e9/Crossfit_Box_Castelldefels_%28181826837%29.jpeg/1280px-Crossfit_Box_Castelldefels_%28181826837%29.jpeg?utm_source=commons.wikimedia.org&utm_campaign=gallery&utm_content=thumbnail",
+      "category_tag": "Weight_training"
+    },
+    {
+      "id": 32,
+      "file_name": "exercise_0032.jpg",
+      "width": 1280,
+      "height": 1856,
+      "source_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6c/Dumbbell_weighted_jumps_1.png/1280px-Dumbbell_weighted_jumps_1.png?utm_source=commons.wikimedia.org&utm_campaign=gallery&utm_content=thumbnail",
+      "category_tag": "Weight_training"
+    },
+    {
+      "id": 33,
+      "file_name": "exercise_0033.jpg",
+      "width": 1280,
+      "height": 1817,
+      "source_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d9/Dumbbell_weighted_jumps_2.png/1280px-Dumbbell_weighted_jumps_2.png?utm_source=commons.wikimedia.org&utm_campaign=gallery&utm_content=thumbnail",
+      "category_tag": "Weight_training"
+    },
+    {
+      "id": 34,
+      "file_name": "exercise_0034.jpg",
+      "width": 1280,
+      "height": 1844,
+      "source_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4f/Dumbbell_weighted_jumps_A1.png/1280px-Dumbbell_weighted_jumps_A1.png?utm_source=commons.wikimedia.org&utm_campaign=gallery&utm_content=thumbnail",
+      "category_tag": "Weight_training"
+    },
+    {
+      "id": 35,
+      "file_name": "exercise_0035.jpg",
+      "width": 1280,
+      "height": 1875,
+      "source_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/44/Dumbbell_weighted_jumps_A2.png/1280px-Dumbbell_weighted_jumps_A2.png?utm_source=commons.wikimedia.org&utm_campaign=gallery&utm_content=thumbnail",
+      "category_tag": "Weight_training"
+    },
+    {
+      "id": 36,
+      "file_name": "exercise_0036.jpg",
+      "width": 1280,
+      "height": 1917,
+      "source_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/59/Female_training_on_weight-lifting_machine.jpg/1280px-Female_training_on_weight-lifting_machine.jpg?utm_source=commons.wikimedia.org&utm_campaign=gallery&utm_content=thumbnail",
+      "category_tag": "Weight_training"
+    },
+    {
+      "id": 37,
+      "file_name": "exercise_0037.jpg",
+      "width": 1280,
+      "height": 854,
+      "source_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7c/Fit_young_man_doing_deadlift_exercise_in_gym.jpg/1280px-Fit_young_man_doing_deadlift_exercise_in_gym.jpg?utm_source=commons.wikimedia.org&utm_campaign=gallery&utm_content=thumbnail",
+      "category_tag": "Weight_training"
+    },
+    {
+      "id": 38,
+      "file_name": "exercise_0038.jpg",
+      "width": 1280,
+      "height": 2277,
+      "source_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5d/Fitness_and_wellness.jpg/1280px-Fitness_and_wellness.jpg?utm_source=commons.wikimedia.org&utm_campaign=gallery&utm_content=thumbnail",
+      "category_tag": "Weight_training"
+    },
+    {
+      "id": 39,
+      "file_name": "exercise_0039.jpg",
+      "width": 1280,
+      "height": 853,
+      "source_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/89/Flickr_-_The_U.S._Army_-_Working_out_at_the_Air_Calvary_Gymnasium_on_Camp_Taji%2C_Iraq.jpg/1280px-Flickr_-_The_U.S._Army_-_Working_out_at_the_Air_Calvary_Gymnasium_on_Camp_Taji%2C_Iraq.jpg?utm_source=commons.wikimedia.org&utm_campaign=gallery&utm_content=thumbnail",
+      "category_tag": "Weight_training"
+    },
+    {
+      "id": 40,
+      "file_name": "exercise_0040.jpg",
+      "width": 1280,
+      "height": 1920,
+      "source_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0a/For%C3%A7a.jpg/1280px-For%C3%A7a.jpg?utm_source=commons.wikimedia.org&utm_campaign=gallery&utm_content=thumbnail",
+      "category_tag": "Weight_training"
+    },
+    {
+      "id": 41,
+      "file_name": "exercise_0041.jpg",
+      "width": 1280,
+      "height": 1285,
+      "source_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/93/Fotothek_df_n-12_0000050.jpg/1280px-Fotothek_df_n-12_0000050.jpg?utm_source=commons.wikimedia.org&utm_campaign=gallery&utm_content=thumbnail",
+      "category_tag": "Weight_training"
+    },
+    {
+      "id": 42,
+      "file_name": "exercise_0042.jpg",
+      "width": 1280,
+      "height": 1283,
+      "source_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2a/Fotothek_df_n-12_0000051.jpg/1280px-Fotothek_df_n-12_0000051.jpg?utm_source=commons.wikimedia.org&utm_campaign=gallery&utm_content=thumbnail",
+      "category_tag": "Weight_training"
+    },
+    {
+      "id": 43,
+      "file_name": "exercise_0043.jpg",
+      "width": 1280,
+      "height": 1256,
+      "source_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/33/Fotothek_df_n-12_0000052.jpg/1280px-Fotothek_df_n-12_0000052.jpg?utm_source=commons.wikimedia.org&utm_campaign=gallery&utm_content=thumbnail",
+      "category_tag": "Weight_training"
+    },
+    {
+      "id": 44,
+      "file_name": "exercise_0044.jpg",
+      "width": 1280,
+      "height": 1280,
+      "source_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d7/Ghana_travel.jpg/1280px-Ghana_travel.jpg?utm_source=commons.wikimedia.org&utm_campaign=gallery&utm_content=thumbnail",
+      "category_tag": "Weight_training"
+    },
+    {
+      "id": 45,
+      "file_name": "exercise_0045.jpg",
+      "width": 1280,
+      "height": 546,
+      "source_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fb/GoodMorningSequence.jpg/1280px-GoodMorningSequence.jpg?utm_source=commons.wikimedia.org&utm_campaign=gallery&utm_content=thumbnail",
+      "category_tag": "Weight_training"
+    },
+    {
+      "id": 46,
+      "file_name": "exercise_0046.jpg",
+      "width": 1280,
+      "height": 1661,
+      "source_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/84/Guinness_4_oasis.jpg/1280px-Guinness_4_oasis.jpg?utm_source=commons.wikimedia.org&utm_campaign=gallery&utm_content=thumbnail",
+      "category_tag": "Weight_training"
+    },
+    {
+      "id": 47,
+      "file_name": "exercise_0047.jpg",
+      "width": 1280,
+      "height": 848,
+      "source_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e2/Gym_Iztacala.jpg/1280px-Gym_Iztacala.jpg?utm_source=commons.wikimedia.org&utm_campaign=gallery&utm_content=thumbnail",
+      "category_tag": "Weight_training"
+    },
+    {
+      "id": 48,
+      "file_name": "exercise_0048.jpg",
+      "width": 1280,
+      "height": 748,
+      "source_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dd/HackSquatMachineExercise.JPG/1280px-HackSquatMachineExercise.JPG?utm_source=commons.wikimedia.org&utm_campaign=gallery&utm_content=thumbnail",
+      "category_tag": "Weight_training"
+    },
+    {
+      "id": 49,
+      "file_name": "exercise_0049.jpg",
+      "width": 1280,
+      "height": 2277,
+      "source_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/20/Health_and_fitness%2C_military_%28shoulder%29_press.jpg/1280px-Health_and_fitness%2C_military_%28shoulder%29_press.jpg?utm_source=commons.wikimedia.org&utm_campaign=gallery&utm_content=thumbnail",
+      "category_tag": "Weight_training"
+    },
+    {
+      "id": 50,
+      "file_name": "exercise_0050.jpg",
+      "width": 1280,
+      "height": 1280,
+      "source_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f0/HIIT_Workout.jpg/1280px-HIIT_Workout.jpg?utm_source=commons.wikimedia.org&utm_campaign=gallery&utm_content=thumbnail",
+      "category_tag": "Weight_training"
+    },
+    {
+      "id": 51,
+      "file_name": "exercise_0051.jpg",
+      "width": 1280,
+      "height": 844,
+      "source_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3a/Hire_personal_trainer_bundall.jpg/1280px-Hire_personal_trainer_bundall.jpg?utm_source=commons.wikimedia.org&utm_campaign=gallery&utm_content=thumbnail",
+      "category_tag": "Weight_training"
+    },
+    {
+      "id": 52,
+      "file_name": "exercise_0052.jpg",
+      "width": 1280,
+      "height": 853,
+      "source_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f2/IMG_ALEX-ARM.JPG/1280px-IMG_ALEX-ARM.JPG?utm_source=commons.wikimedia.org&utm_campaign=gallery&utm_content=thumbnail",
+      "category_tag": "Weight_training"
+    },
+    {
+      "id": 53,
+      "file_name": "exercise_0053.jpg",
+      "width": 1280,
+      "height": 853,
+      "source_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6b/IMG_ALEX-ARM2.JPG/1280px-IMG_ALEX-ARM2.JPG?utm_source=commons.wikimedia.org&utm_campaign=gallery&utm_content=thumbnail",
+      "category_tag": "Weight_training"
+    },
+    {
+      "id": 54,
+      "file_name": "exercise_0054.jpg",
+      "width": 1280,
+      "height": 853,
+      "source_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ca/IMG_ALEX-ARM3.JPG/1280px-IMG_ALEX-ARM3.JPG?utm_source=commons.wikimedia.org&utm_campaign=gallery&utm_content=thumbnail",
+      "category_tag": "Weight_training"
+    },
+    {
+      "id": 55,
+      "file_name": "exercise_0055.jpg",
+      "width": 1280,
+      "height": 853,
+      "source_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4b/IMG_ALEX-ARM4.JPG/1280px-IMG_ALEX-ARM4.JPG?utm_source=commons.wikimedia.org&utm_campaign=gallery&utm_content=thumbnail",
+      "category_tag": "Weight_training"
+    },
+    {
+      "id": 56,
+      "file_name": "exercise_0056.jpg",
+      "width": 1280,
+      "height": 1707,
+      "source_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d9/Increased_ankle_loads_TTS.jpg/1280px-Increased_ankle_loads_TTS.jpg?utm_source=commons.wikimedia.org&utm_campaign=gallery&utm_content=thumbnail",
+      "category_tag": "Weight_training"
+    },
+    {
+      "id": 57,
+      "file_name": "exercise_0057.jpg",
+      "width": 1280,
+      "height": 1002,
+      "source_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/98/Jag_lift_2014-06-02_13-05.jpg/1280px-Jag_lift_2014-06-02_13-05.jpg?utm_source=commons.wikimedia.org&utm_campaign=gallery&utm_content=thumbnail",
+      "category_tag": "Weight_training"
+    },
+    {
+      "id": 58,
+      "file_name": "exercise_0058.jpg",
+      "width": 1280,
+      "height": 1681,
+      "source_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/74/John_Quinlan_Gym_Training_6-2-2018.jpg/1280px-John_Quinlan_Gym_Training_6-2-2018.jpg?utm_source=commons.wikimedia.org&utm_campaign=gallery&utm_content=thumbnail",
+      "category_tag": "Weight_training"
+    },
+    {
+      "id": 59,
+      "file_name": "exercise_0059.jpg",
+      "width": 1280,
+      "height": 1123,
+      "source_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/79/John_Quinlan_Gym_Training_8-11-2018.jpg/1280px-John_Quinlan_Gym_Training_8-11-2018.jpg?utm_source=commons.wikimedia.org&utm_campaign=gallery&utm_content=thumbnail",
+      "category_tag": "Weight_training"
+    },
+    {
+      "id": 60,
+      "file_name": "exercise_0060.jpg",
+      "width": 1280,
+      "height": 792,
+      "source_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7c/John_Quinlan_Training_Calves_5-19-2018.jpg/1280px-John_Quinlan_Training_Calves_5-19-2018.jpg?utm_source=commons.wikimedia.org&utm_campaign=gallery&utm_content=thumbnail",
+      "category_tag": "Weight_training"
+    },
+    {
+      "id": 61,
+      "file_name": "exercise_0061.jpg",
+      "width": 1280,
+      "height": 1568,
+      "source_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/55/Jumping_split_squat_with_dumbbells_1.png/1280px-Jumping_split_squat_with_dumbbells_1.png?utm_source=commons.wikimedia.org&utm_campaign=gallery&utm_content=thumbnail",
+      "category_tag": "Weight_training"
+    },
+    {
+      "id": 62,
+      "file_name": "exercise_0062.jpg",
+      "width": 1280,
+      "height": 1574,
+      "source_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/87/Jumping_split_squat_with_dumbbells_2.png/1280px-Jumping_split_squat_with_dumbbells_2.png?utm_source=commons.wikimedia.org&utm_campaign=gallery&utm_content=thumbnail",
+      "category_tag": "Weight_training"
+    },
+    {
+      "id": 63,
+      "file_name": "exercise_0063.jpg",
+      "width": 1280,
+      "height": 1579,
+      "source_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a9/Jumping_split_squat_with_dumbbells_3.png/1280px-Jumping_split_squat_with_dumbbells_3.png?utm_source=commons.wikimedia.org&utm_campaign=gallery&utm_content=thumbnail",
+      "category_tag": "Weight_training"
+    },
+    {
+      "id": 64,
+      "file_name": "exercise_0064.jpg",
+      "width": 1280,
+      "height": 720,
+      "source_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/13/Kang_ja_k%C3%BCkk.jpg/1280px-Kang_ja_k%C3%BCkk.jpg?utm_source=commons.wikimedia.org&utm_campaign=gallery&utm_content=thumbnail",
+      "category_tag": "Weight_training"
+    },
+    {
+      "id": 65,
+      "file_name": "exercise_0065.jpg",
+      "width": 1280,
+      "height": 1920,
+      "source_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8a/Kareem_Olayinka_%27Body%27_Waheed.jpg/1280px-Kareem_Olayinka_%27Body%27_Waheed.jpg?utm_source=commons.wikimedia.org&utm_campaign=gallery&utm_content=thumbnail",
+      "category_tag": "Weight_training"
+    },
+    {
+      "id": 66,
+      "file_name": "exercise_0066.jpg",
+      "width": 1280,
+      "height": 2444,
+      "source_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e5/Kettlebell_Bent_Press.jpg/1280px-Kettlebell_Bent_Press.jpg?utm_source=commons.wikimedia.org&utm_campaign=gallery&utm_content=thumbnail",
+      "category_tag": "Weight_training"
+    },
+    {
+      "id": 67,
+      "file_name": "exercise_0067.jpg",
+      "width": 1280,
+      "height": 853,
+      "source_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/30/Kettlebell_workout.jpg/1280px-Kettlebell_workout.jpg?utm_source=commons.wikimedia.org&utm_campaign=gallery&utm_content=thumbnail",
+      "category_tag": "Weight_training"
+    },
+    {
+      "id": 68,
+      "file_name": "exercise_0068.jpg",
+      "width": 1280,
+      "height": 1707,
+      "source_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/53/Kids_power_training.jpeg/1280px-Kids_power_training.jpeg?utm_source=commons.wikimedia.org&utm_campaign=gallery&utm_content=thumbnail",
+      "category_tag": "Weight_training"
+    },
+    {
+      "id": 69,
+      "file_name": "exercise_0069.jpg",
+      "width": 1280,
+      "height": 929,
+      "source_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ea/Krafttraining.jpg/1280px-Krafttraining.jpg?utm_source=commons.wikimedia.org&utm_campaign=gallery&utm_content=thumbnail",
+      "category_tag": "Weight_training"
+    },
+    {
+      "id": 70,
+      "file_name": "exercise_0070.jpg",
+      "width": 1280,
+      "height": 1600,
+      "source_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/82/Kunal_2.jpg/1280px-Kunal_2.jpg?utm_source=commons.wikimedia.org&utm_campaign=gallery&utm_content=thumbnail",
+      "category_tag": "Weight_training"
+    },
+    {
+      "id": 71,
+      "file_name": "exercise_0071.jpg",
+      "width": 1280,
+      "height": 1128,
+      "source_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/57/Leg_press_%28cropped%2C_flipped%29.jpg/1280px-Leg_press_%28cropped%2C_flipped%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=gallery&utm_content=thumbnail",
+      "category_tag": "Weight_training"
+    },
+    {
+      "id": 72,
+      "file_name": "exercise_0072.jpg",
+      "width": 1280,
+      "height": 1910,
+      "source_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c5/Leg_press.jpg/1280px-Leg_press.jpg?utm_source=commons.wikimedia.org&utm_campaign=gallery&utm_content=thumbnail",
+      "category_tag": "Weight_training"
+    },
+    {
+      "id": 73,
+      "file_name": "exercise_0073.jpg",
+      "width": 1280,
+      "height": 863,
+      "source_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/38/Leonov_exercises_at_JSC.jpg/1280px-Leonov_exercises_at_JSC.jpg?utm_source=commons.wikimedia.org&utm_campaign=gallery&utm_content=thumbnail",
+      "category_tag": "Weight_training"
+    },
+    {
+      "id": 74,
+      "file_name": "exercise_0074.jpg",
+      "width": 1280,
+      "height": 866,
+      "source_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2e/L%C3%A5gintensiv_Styrketr%C3%A4ning.PNG/1280px-L%C3%A5gintensiv_Styrketr%C3%A4ning.PNG?utm_source=commons.wikimedia.org&utm_campaign=gallery&utm_content=thumbnail",
+      "category_tag": "Weight_training"
+    },
+    {
+      "id": 75,
+      "file_name": "exercise_0075.jpg",
+      "width": 1280,
+      "height": 1736,
+      "source_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/23/Mann_mit_ausgepr%C3%A4gten_Muskeln_am_Arm_%28cropped1%29.jpg/1280px-Mann_mit_ausgepr%C3%A4gten_Muskeln_am_Arm_%28cropped1%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=gallery&utm_content=thumbnail",
+      "category_tag": "Weight_training"
+    },
+    {
+      "id": 76,
+      "file_name": "exercise_0076.jpg",
+      "width": 1280,
+      "height": 1707,
+      "source_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/da/Mann_mit_ausgepr%C3%A4gten_Muskeln_am_Arm.jpg/1280px-Mann_mit_ausgepr%C3%A4gten_Muskeln_am_Arm.jpg?utm_source=commons.wikimedia.org&utm_campaign=gallery&utm_content=thumbnail",
+      "category_tag": "Weight_training"
+    },
+    {
+      "id": 77,
+      "file_name": "exercise_0077.jpg",
+      "width": 1280,
+      "height": 855,
+      "source_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2c/Marine_Corps_recruits_lift_weights_as_part_of_physical_training_at_the_Recruit_Training_Depot%2C_San_Diego_-_DPLA_-_3eba0fcb8486dbbac445838c4cd7004d.jpeg/1280px-Marine_Corps_recruits_lift_weights_as_part_of_physical_training_at_the_Recruit_Training_Depot%2C_San_Diego_-_DPLA_-_3eba0fcb8486dbbac445838c4cd7004d.jpeg?utm_source=commons.wikimedia.org&utm_campaign=gallery&utm_content=thumbnail",
+      "category_tag": "Weight_training"
+    },
+    {
+      "id": 78,
+      "file_name": "exercise_0078.jpg",
+      "width": 1280,
+      "height": 939,
+      "source_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/91/Motion_picture_scene_%281916%29_%283798096297%29.jpg/1280px-Motion_picture_scene_%281916%29_%283798096297%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=gallery&utm_content=thumbnail",
+      "category_tag": "Weight_training"
+    },
+    {
+      "id": 79,
+      "file_name": "exercise_0079.jpg",
+      "width": 1280,
+      "height": 882,
+      "source_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a2/MPOTY_2014_Air_Force_Special_Operations_Commando_lifting_weights.jpg/1280px-MPOTY_2014_Air_Force_Special_Operations_Commando_lifting_weights.jpg?utm_source=commons.wikimedia.org&utm_campaign=gallery&utm_content=thumbnail",
+      "category_tag": "Weight_training"
+    },
+    {
+      "id": 80,
+      "file_name": "exercise_0080.jpg",
+      "width": 1280,
+      "height": 853,
+      "source_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/98/Musculation.jpg/1280px-Musculation.jpg?utm_source=commons.wikimedia.org&utm_campaign=gallery&utm_content=thumbnail",
+      "category_tag": "Weight_training"
+    },
+    {
+      "id": 81,
+      "file_name": "exercise_0081.jpg",
+      "width": 1280,
+      "height": 1645,
+      "source_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d0/OT_Working_Out.jpg/1280px-OT_Working_Out.jpg?utm_source=commons.wikimedia.org&utm_campaign=gallery&utm_content=thumbnail",
+      "category_tag": "Weight_training"
+    },
+    {
+      "id": 82,
+      "file_name": "exercise_0082.jpg",
+      "width": 1280,
+      "height": 964,
+      "source_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fa/Personal_training_bundall.jpg/1280px-Personal_training_bundall.jpg?utm_source=commons.wikimedia.org&utm_campaign=gallery&utm_content=thumbnail",
+      "category_tag": "Weight_training"
+    },
+    {
+      "id": 83,
+      "file_name": "exercise_0083.jpg",
+      "width": 1280,
+      "height": 1723,
+      "source_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/16/Pesas3.jpg/1280px-Pesas3.jpg?utm_source=commons.wikimedia.org&utm_campaign=gallery&utm_content=thumbnail",
+      "category_tag": "Weight_training"
+    },
+    {
+      "id": 84,
+      "file_name": "exercise_0084.jpg",
+      "width": 1280,
+      "height": 853,
+      "source_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c8/Physical_exercice.jpg/1280px-Physical_exercice.jpg?utm_source=commons.wikimedia.org&utm_campaign=gallery&utm_content=thumbnail",
+      "category_tag": "Weight_training"
+    },
+    {
+      "id": 85,
+      "file_name": "exercise_0085.jpg",
+      "width": 1280,
+      "height": 960,
+      "source_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d6/Propped_external_rotator_end1.jpg/1280px-Propped_external_rotator_end1.jpg?utm_source=commons.wikimedia.org&utm_campaign=gallery&utm_content=thumbnail",
+      "category_tag": "Weight_training"
+    },
+    {
+      "id": 86,
+      "file_name": "exercise_0086.jpg",
+      "width": 1280,
+      "height": 2226,
+      "source_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/03/Reagan_Lifting_Weights.jpg/1280px-Reagan_Lifting_Weights.jpg?utm_source=commons.wikimedia.org&utm_campaign=gallery&utm_content=thumbnail",
+      "category_tag": "Weight_training"
+    },
+    {
+      "id": 87,
+      "file_name": "exercise_0087.jpg",
+      "width": 1280,
+      "height": 457,
+      "source_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/08/RomanChairBackExtension.JPG/1280px-RomanChairBackExtension.JPG?utm_source=commons.wikimedia.org&utm_campaign=gallery&utm_content=thumbnail",
+      "category_tag": "Weight_training"
+    },
+    {
+      "id": 88,
+      "file_name": "exercise_0088.jpg",
+      "width": 1280,
+      "height": 1920,
+      "source_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/58/Rosie_%2815117074266%29.jpg/1280px-Rosie_%2815117074266%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=gallery&utm_content=thumbnail",
+      "category_tag": "Weight_training"
+    },
+    {
+      "id": 89,
+      "file_name": "exercise_0089.jpg",
+      "width": 1280,
+      "height": 854,
+      "source_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1a/Sailor_lifts_weights_during_the_Ike_Strength_Fest_competition._%2832498553470%29.jpg/1280px-Sailor_lifts_weights_during_the_Ike_Strength_Fest_competition._%2832498553470%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=gallery&utm_content=thumbnail",
+      "category_tag": "Weight_training"
+    },
+    {
+      "id": 90,
+      "file_name": "exercise_0090.jpg",
+      "width": 1280,
+      "height": 853,
+      "source_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f0/Salle_de_musculation_de_l%27%C3%89cole_polytechnique.jpg/1280px-Salle_de_musculation_de_l%27%C3%89cole_polytechnique.jpg?utm_source=commons.wikimedia.org&utm_campaign=gallery&utm_content=thumbnail",
+      "category_tag": "Weight_training"
+    },
+    {
+      "id": 91,
+      "file_name": "exercise_0091.jpg",
+      "width": 1280,
+      "height": 1157,
+      "source_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9d/Sandbag_competition.jpg/1280px-Sandbag_competition.jpg?utm_source=commons.wikimedia.org&utm_campaign=gallery&utm_content=thumbnail",
+      "category_tag": "Weight_training"
+    },
+    {
+      "id": 92,
+      "file_name": "exercise_0092.jpg",
+      "width": 1280,
+      "height": 889,
+      "source_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1f/ShoulderPressMachineExercise.JPG/1280px-ShoulderPressMachineExercise.JPG?utm_source=commons.wikimedia.org&utm_campaign=gallery&utm_content=thumbnail",
+      "category_tag": "Weight_training"
+    },
+    {
+      "id": 93,
+      "file_name": "exercise_0093.jpg",
+      "width": 1280,
+      "height": 853,
+      "source_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3b/Sit-up_with_weight.jpg/1280px-Sit-up_with_weight.jpg?utm_source=commons.wikimedia.org&utm_campaign=gallery&utm_content=thumbnail",
+      "category_tag": "Weight_training"
+    },
+    {
+      "id": 94,
+      "file_name": "exercise_0094.jpg",
+      "width": 1280,
+      "height": 989,
+      "source_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/92/SquatMachine.JPG/1280px-SquatMachine.JPG?utm_source=commons.wikimedia.org&utm_campaign=gallery&utm_content=thumbnail",
+      "category_tag": "Weight_training"
+    },
+    {
+      "id": 95,
+      "file_name": "exercise_0095.jpg",
+      "width": 1280,
+      "height": 851,
+      "source_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e1/Sri_Chinmoy_400lb_Seated_Press_Lift.jpg/1280px-Sri_Chinmoy_400lb_Seated_Press_Lift.jpg?utm_source=commons.wikimedia.org&utm_campaign=gallery&utm_content=thumbnail",
+      "category_tag": "Weight_training"
+    },
+    {
+      "id": 96,
+      "file_name": "exercise_0096.jpg",
+      "width": 1280,
+      "height": 970,
+      "source_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/15/Sri_Chinmoy_Standing_Calf_Lift.jpg/1280px-Sri_Chinmoy_Standing_Calf_Lift.jpg?utm_source=commons.wikimedia.org&utm_campaign=gallery&utm_content=thumbnail",
+      "category_tag": "Weight_training"
+    },
+    {
+      "id": 97,
+      "file_name": "exercise_0097.jpg",
+      "width": 1280,
+      "height": 858,
+      "source_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/09/Sri-Chinmoy-Bill-Judy-Pearl.jpg/1280px-Sri-Chinmoy-Bill-Judy-Pearl.jpg?utm_source=commons.wikimedia.org&utm_campaign=gallery&utm_content=thumbnail",
+      "category_tag": "Weight_training"
+    },
+    {
+      "id": 98,
+      "file_name": "exercise_0098.jpg",
+      "width": 1280,
+      "height": 807,
+      "source_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c6/Sri-Chinmoy-boat.jpg/1280px-Sri-Chinmoy-boat.jpg?utm_source=commons.wikimedia.org&utm_campaign=gallery&utm_content=thumbnail",
+      "category_tag": "Weight_training"
+    },
+    {
+      "id": 99,
+      "file_name": "exercise_0099.jpg",
+      "width": 1280,
+      "height": 1931,
+      "source_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/47/Sri-Chinmoy-weightlifting.jpg/1280px-Sri-Chinmoy-weightlifting.jpg?utm_source=commons.wikimedia.org&utm_campaign=gallery&utm_content=thumbnail",
+      "category_tag": "Weight_training"
+    },
+    {
+      "id": 100,
+      "file_name": "exercise_0100.jpg",
+      "width": 1280,
+      "height": 2276,
+      "source_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/da/Stack_Machine_in_use_in_commercial_gym.jpg/1280px-Stack_Machine_in_use_in_commercial_gym.jpg?utm_source=commons.wikimedia.org&utm_campaign=gallery&utm_content=thumbnail",
+      "category_tag": "Weight_training"
+    },
+    {
+      "id": 101,
+      "file_name": "exercise_0101.jpg",
+      "width": 1280,
+      "height": 2771,
+      "source_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c0/Staying_healthy.jpg/1280px-Staying_healthy.jpg?utm_source=commons.wikimedia.org&utm_campaign=gallery&utm_content=thumbnail",
+      "category_tag": "Weight_training"
+    },
+    {
+      "id": 102,
+      "file_name": "exercise_0102.jpg",
+      "width": 1280,
+      "height": 576,
+      "source_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/eb/S%C3%A9ance_de_musculation_au_sol.jpg/1280px-S%C3%A9ance_de_musculation_au_sol.jpg?utm_source=commons.wikimedia.org&utm_campaign=gallery&utm_content=thumbnail",
+      "category_tag": "Weight_training"
+    },
+    {
+      "id": 103,
+      "file_name": "exercise_0103.jpg",
+      "width": 1280,
+      "height": 1707,
+      "source_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/94/S%C3%A9ance_de_musculation.jpg/1280px-S%C3%A9ance_de_musculation.jpg?utm_source=commons.wikimedia.org&utm_campaign=gallery&utm_content=thumbnail",
+      "category_tag": "Weight_training"
+    },
+    {
+      "id": 104,
+      "file_name": "exercise_0104.jpg",
+      "width": 1280,
+      "height": 720,
+      "source_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/30/Tech._Sgt._Jason_Caswell_prepares_to_lift_weights_%2832044655660%29.jpg/1280px-Tech._Sgt._Jason_Caswell_prepares_to_lift_weights_%2832044655660%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=gallery&utm_content=thumbnail",
+      "category_tag": "Weight_training"
+    },
+    {
+      "id": 105,
+      "file_name": "exercise_0105.jpg",
+      "width": 1280,
+      "height": 2120,
+      "source_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9c/Traps_training.jpg/1280px-Traps_training.jpg?utm_source=commons.wikimedia.org&utm_campaign=gallery&utm_content=thumbnail",
+      "category_tag": "Weight_training"
+    },
+    {
+      "id": 106,
+      "file_name": "exercise_0106.jpg",
+      "width": 1280,
+      "height": 925,
+      "source_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d1/U.S._Army_Sgt._Nicholas_Wohler_attempts_to_set_a_new_weight_goal.jpg/1280px-U.S._Army_Sgt._Nicholas_Wohler_attempts_to_set_a_new_weight_goal.jpg?utm_source=commons.wikimedia.org&utm_campaign=gallery&utm_content=thumbnail",
+      "category_tag": "Weight_training"
+    },
+    {
+      "id": 107,
+      "file_name": "exercise_0107.jpg",
+      "width": 1280,
+      "height": 1506,
+      "source_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/db/Unilateral_back_squat_squatting.jpg/1280px-Unilateral_back_squat_squatting.jpg?utm_source=commons.wikimedia.org&utm_campaign=gallery&utm_content=thumbnail",
+      "category_tag": "Weight_training"
+    },
+    {
+      "id": 108,
+      "file_name": "exercise_0108.jpg",
+      "width": 1280,
+      "height": 1474,
+      "source_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f6/Unilateral_back_squat_standing.jpg/1280px-Unilateral_back_squat_standing.jpg?utm_source=commons.wikimedia.org&utm_campaign=gallery&utm_content=thumbnail",
+      "category_tag": "Weight_training"
+    },
+    {
+      "id": 109,
+      "file_name": "exercise_0109.jpg",
+      "width": 1280,
+      "height": 1506,
+      "source_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/47/Unilateral_barbell_back_squat_squatting.jpg/1280px-Unilateral_barbell_back_squat_squatting.jpg?utm_source=commons.wikimedia.org&utm_campaign=gallery&utm_content=thumbnail",
+      "category_tag": "Weight_training"
+    },
+    {
+      "id": 110,
+      "file_name": "exercise_0110.jpg",
+      "width": 1280,
+      "height": 1474,
+      "source_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/be/Unilateral_barbell_back_squat_standing.jpg/1280px-Unilateral_barbell_back_squat_standing.jpg?utm_source=commons.wikimedia.org&utm_campaign=gallery&utm_content=thumbnail",
+      "category_tag": "Weight_training"
+    },
+    {
+      "id": 111,
+      "file_name": "exercise_0111.jpg",
+      "width": 1280,
+      "height": 853,
+      "source_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ce/Untitled_-_panoramio_-_Stanislav_Larkov_%2863%29.jpg/1280px-Untitled_-_panoramio_-_Stanislav_Larkov_%2863%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=gallery&utm_content=thumbnail",
+      "category_tag": "Weight_training"
+    },
+    {
+      "id": 112,
+      "file_name": "exercise_0112.jpg",
+      "width": 1280,
+      "height": 960,
+      "source_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5c/US_Army_53401_%22Natural_Freak%22_pumps_up_NTC.jpg/1280px-US_Army_53401_%22Natural_Freak%22_pumps_up_NTC.jpg?utm_source=commons.wikimedia.org&utm_campaign=gallery&utm_content=thumbnail",
+      "category_tag": "Weight_training"
+    },
+    {
+      "id": 113,
+      "file_name": "exercise_0113.jpg",
+      "width": 1280,
+      "height": 838,
+      "source_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/45/US_Navy_061116-N-0555B-020_Cmdr._Scott_Parvin_lifts_weights_in_one_of_the_four_gyms_aboard_the_Nimitz-class_aircraft_carrier_USS_Ronald_Reagan_%28CVN_76%29.jpg/1280px-US_Navy_061116-N-0555B-020_Cmdr._Scott_Parvin_lifts_weights_in_one_of_the_four_gyms_aboard_the_Nimitz-class_aircraft_carrier_USS_Ronald_Reagan_%28CVN_76%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=gallery&utm_content=thumbnail",
+      "category_tag": "Weight_training"
+    },
+    {
+      "id": 114,
+      "file_name": "exercise_0114.jpg",
+      "width": 1280,
+      "height": 847,
+      "source_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/36/US_Navy_090808-N-7179M-023_Aviation_Boatswain%27s_Mate_Equipment_Airman_Ronnie_J._Saladana_works_out_in_the_mezzanine_gym.jpg/1280px-US_Navy_090808-N-7179M-023_Aviation_Boatswain%27s_Mate_Equipment_Airman_Ronnie_J._Saladana_works_out_in_the_mezzanine_gym.jpg?utm_source=commons.wikimedia.org&utm_campaign=gallery&utm_content=thumbnail",
+      "category_tag": "Weight_training"
+    },
+    {
+      "id": 115,
+      "file_name": "exercise_0115.jpg",
+      "width": 1280,
+      "height": 840,
+      "source_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b3/USMC-02998.jpg/1280px-USMC-02998.jpg?utm_source=commons.wikimedia.org&utm_campaign=gallery&utm_content=thumbnail",
+      "category_tag": "Weight_training"
+    },
+    {
+      "id": 116,
+      "file_name": "exercise_0116.jpg",
+      "width": 1280,
+      "height": 1919,
+      "source_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/af/USMC-120414-M-ZM862-001.jpg/1280px-USMC-120414-M-ZM862-001.jpg?utm_source=commons.wikimedia.org&utm_campaign=gallery&utm_content=thumbnail",
+      "category_tag": "Weight_training"
+    },
+    {
+      "id": 117,
+      "file_name": "exercise_0117.jpg",
+      "width": 1280,
+      "height": 1013,
+      "source_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a7/USS_Emory_S._Land_operations_150711-N-ZZ999-257.jpg/1280px-USS_Emory_S._Land_operations_150711-N-ZZ999-257.jpg?utm_source=commons.wikimedia.org&utm_campaign=gallery&utm_content=thumbnail",
+      "category_tag": "Weight_training"
+    },
+    {
+      "id": 118,
+      "file_name": "exercise_0118.jpg",
+      "width": 1280,
+      "height": 872,
+      "source_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d5/Weight_training_in_the_gym%2C_c1981.jpg/1280px-Weight_training_in_the_gym%2C_c1981.jpg?utm_source=commons.wikimedia.org&utm_campaign=gallery&utm_content=thumbnail",
+      "category_tag": "Weight_training"
+    },
+    {
+      "id": 119,
+      "file_name": "exercise_0119.jpg",
+      "width": 1280,
+      "height": 1922,
+      "source_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c0/%D0%9B%D0%B5%D0%BF%D0%B8%D0%BD%D1%81%D0%BA%D0%B8%D0%B9_%D0%9F%D0%B0%D0%B2%D0%B5%D0%BB.jpg/1280px-%D0%9B%D0%B5%D0%BF%D0%B8%D0%BD%D1%81%D0%BA%D0%B8%D0%B9_%D0%9F%D0%B0%D0%B2%D0%B5%D0%BB.jpg?utm_source=commons.wikimedia.org&utm_campaign=gallery&utm_content=thumbnail",
+      "category_tag": "Weight_training"
+    },
+    {
+      "id": 120,
+      "file_name": "exercise_0120.jpg",
+      "width": 1280,
+      "height": 1797,
+      "source_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a9/02025_0832_Street_workout_in_Bielsko-Bia%C5%82a.jpg/1280px-02025_0832_Street_workout_in_Bielsko-Bia%C5%82a.jpg?utm_source=commons.wikimedia.org&utm_campaign=gallery&utm_content=thumbnail",
+      "category_tag": "Calisthenics"
+    },
+    {
+      "id": 121,
+      "file_name": "exercise_0121.jpg",
+      "width": 1280,
+      "height": 1778,
+      "source_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/80/02025_0848_Street_workout_in_Bielsko-Bia%C5%82a.jpg/1280px-02025_0848_Street_workout_in_Bielsko-Bia%C5%82a.jpg?utm_source=commons.wikimedia.org&utm_campaign=gallery&utm_content=thumbnail",
+      "category_tag": "Calisthenics"
+    },
+    {
+      "id": 122,
+      "file_name": "exercise_0122.jpg",
+      "width": 1280,
+      "height": 1804,
+      "source_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/36/02025_0852_Street_workout_in_Bielsko-Bia%C5%82a.jpg/1280px-02025_0852_Street_workout_in_Bielsko-Bia%C5%82a.jpg?utm_source=commons.wikimedia.org&utm_campaign=gallery&utm_content=thumbnail",
+      "category_tag": "Calisthenics"
+    },
+    {
+      "id": 123,
+      "file_name": "exercise_0123.jpg",
+      "width": 1280,
+      "height": 854,
+      "source_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3e/02025_0858_Street_workout_in_Bielsko-Bia%C5%82a.jpg/1280px-02025_0858_Street_workout_in_Bielsko-Bia%C5%82a.jpg?utm_source=commons.wikimedia.org&utm_campaign=gallery&utm_content=thumbnail",
+      "category_tag": "Calisthenics"
+    },
+    {
+      "id": 124,
+      "file_name": "exercise_0124.jpg",
+      "width": 1280,
+      "height": 1801,
+      "source_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2e/02025_0866_Street_workout_in_Bielsko-Bia%C5%82a.jpg/1280px-02025_0866_Street_workout_in_Bielsko-Bia%C5%82a.jpg?utm_source=commons.wikimedia.org&utm_campaign=gallery&utm_content=thumbnail",
+      "category_tag": "Calisthenics"
+    },
+    {
+      "id": 125,
+      "file_name": "exercise_0125.jpg",
+      "width": 1280,
+      "height": 1060,
+      "source_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6f/631136102_GRA_8045.jpg/1280px-631136102_GRA_8045.jpg?utm_source=commons.wikimedia.org&utm_campaign=gallery&utm_content=thumbnail",
+      "category_tag": "Calisthenics"
+    },
+    {
+      "id": 126,
+      "file_name": "exercise_0126.jpg",
+      "width": 1280,
+      "height": 1028,
+      "source_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d7/Adams_School_students_doing_exercises%2C_Seattle%2C_ca_1911_%28MOHAI_2091%29.jpg/1280px-Adams_School_students_doing_exercises%2C_Seattle%2C_ca_1911_%28MOHAI_2091%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=gallery&utm_content=thumbnail",
+      "category_tag": "Calisthenics"
+    },
+    {
+      "id": 127,
+      "file_name": "exercise_0127.jpg",
+      "width": 1280,
+      "height": 845,
+      "source_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5d/Airplanes_-_Miscellaneous_-_Training_camp_activities._Equilibrium_calisthenics_-_NARA_-_17341322.jpg/1280px-Airplanes_-_Miscellaneous_-_Training_camp_activities._Equilibrium_calisthenics_-_NARA_-_17341322.jpg?utm_source=commons.wikimedia.org&utm_campaign=gallery&utm_content=thumbnail",
+      "category_tag": "Calisthenics"
+    },
+    {
+      "id": 128,
+      "file_name": "exercise_0128.jpg",
+      "width": 1280,
+      "height": 845,
+      "source_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d3/Airplanes_-_Miscellaneous_-_Training_camp_activities._Flying_calisthenics%2C_used_to_overcome_the_tendency_to_dizziness_and_air_sickness_while_flying_-_NARA_-_17341324.jpg/1280px-thumbnail.jpg?utm_source=commons.wikimedia.org&utm_campaign=gallery&utm_content=thumbnail",
+      "category_tag": "Calisthenics"
+    },
+    {
+      "id": 129,
+      "file_name": "exercise_0129.jpg",
+      "width": 1280,
+      "height": 941,
+      "source_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/34/All_American_Girls_Professional_Baseball_League_members_performing_calisthenics.jpg/1280px-All_American_Girls_Professional_Baseball_League_members_performing_calisthenics.jpg?utm_source=commons.wikimedia.org&utm_campaign=gallery&utm_content=thumbnail",
+      "category_tag": "Calisthenics"
+    },
+    {
+      "id": 130,
+      "file_name": "exercise_0130.jpg",
+      "width": 1280,
+      "height": 731,
+      "source_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d1/Atleta_calistenia_mexico.jpg/1280px-Atleta_calistenia_mexico.jpg?utm_source=commons.wikimedia.org&utm_campaign=gallery&utm_content=thumbnail",
+      "category_tag": "Calisthenics"
+    },
+    {
+      "id": 131,
+      "file_name": "exercise_0131.jpg",
+      "width": 1280,
+      "height": 622,
+      "source_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f5/Barstard_Calisthenics_Space_in_Supratman_Square%2C_Bandung%2C_West_Java.jpg/1280px-Barstard_Calisthenics_Space_in_Supratman_Square%2C_Bandung%2C_West_Java.jpg?utm_source=commons.wikimedia.org&utm_campaign=gallery&utm_content=thumbnail",
+      "category_tag": "Calisthenics"
+    },
+    {
+      "id": 132,
+      "file_name": "exercise_0132.jpg",
+      "width": 1280,
+      "height": 1251,
+      "source_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a9/Barstard_in_Bandung.jpg/1280px-Barstard_in_Bandung.jpg?utm_source=commons.wikimedia.org&utm_campaign=gallery&utm_content=thumbnail",
+      "category_tag": "Calisthenics"
+    },
+    {
+      "id": 133,
+      "file_name": "exercise_0133.jpg",
+      "width": 1280,
+      "height": 853,
+      "source_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/91/Barzquad_Calisthenics_Park_Amsterdam_2018.jpg/1280px-Barzquad_Calisthenics_Park_Amsterdam_2018.jpg?utm_source=commons.wikimedia.org&utm_campaign=gallery&utm_content=thumbnail",
+      "category_tag": "Calisthenics"
+    },
+    {
+      "id": 134,
+      "file_name": "exercise_0134.jpg",
+      "width": 1280,
+      "height": 860,
+      "source_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5d/Brooklyn_Dodgers_spring_training-_Vero_Beach%2C_Florida_%287132238793%29.jpg/1280px-Brooklyn_Dodgers_spring_training-_Vero_Beach%2C_Florida_%287132238793%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=gallery&utm_content=thumbnail",
+      "category_tag": "Calisthenics"
+    },
+    {
+      "id": 135,
+      "file_name": "exercise_0135.jpg",
+      "width": 1280,
+      "height": 1280,
+      "source_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c3/CALISTENIA.jpg/1280px-CALISTENIA.jpg?utm_source=commons.wikimedia.org&utm_campaign=gallery&utm_content=thumbnail",
+      "category_tag": "Calisthenics"
+    },
+    {
+      "id": 136,
+      "file_name": "exercise_0136.jpg",
+      "width": 1280,
+      "height": 1512,
+      "source_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/82/Calisthenic_Exercises_in_India_-_ILN_1860.jpg/1280px-Calisthenic_Exercises_in_India_-_ILN_1860.jpg?utm_source=commons.wikimedia.org&utm_campaign=gallery&utm_content=thumbnail",
+      "category_tag": "Calisthenics"
+    },
+    {
+      "id": 137,
+      "file_name": "exercise_0137.jpg",
+      "width": 1280,
+      "height": 2633,
+      "source_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/48/Calisthenics_Bar_in_Bandung.jpg/1280px-Calisthenics_Bar_in_Bandung.jpg?utm_source=commons.wikimedia.org&utm_campaign=gallery&utm_content=thumbnail",
+      "category_tag": "Calisthenics"
+    },
+    {
+      "id": 138,
+      "file_name": "exercise_0138.jpg",
+      "width": 1280,
+      "height": 960,
+      "source_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/eb/Calisthenics_Class_Goodwood_Boys_Technical_School%2C_1945%28GN08958%29.jpg/1280px-Calisthenics_Class_Goodwood_Boys_Technical_School%2C_1945%28GN08958%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=gallery&utm_content=thumbnail",
+      "category_tag": "Calisthenics"
+    },
+    {
+      "id": 139,
+      "file_name": "exercise_0139.jpg",
+      "width": 1280,
+      "height": 1280,
+      "source_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/79/Calisthenics_commando_logo.jpg/1280px-Calisthenics_commando_logo.jpg?utm_source=commons.wikimedia.org&utm_campaign=gallery&utm_content=thumbnail",
+      "category_tag": "Calisthenics"
+    },
+    {
+      "id": 140,
+      "file_name": "exercise_0140.jpg",
+      "width": 1280,
+      "height": 1707,
+      "source_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/98/Calisthenics_display_at_Afan_2024.jpg/1280px-Calisthenics_display_at_Afan_2024.jpg?utm_source=commons.wikimedia.org&utm_campaign=gallery&utm_content=thumbnail",
+      "category_tag": "Calisthenics"
+    },
+    {
+      "id": 141,
+      "file_name": "exercise_0141.jpg",
+      "width": 1280,
+      "height": 960,
+      "source_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b0/Calisthenics_in_Alimos.JPG/1280px-Calisthenics_in_Alimos.JPG?utm_source=commons.wikimedia.org&utm_campaign=gallery&utm_content=thumbnail",
+      "category_tag": "Calisthenics"
+    },
+    {
+      "id": 142,
+      "file_name": "exercise_0142.jpg",
+      "width": 1280,
+      "height": 960,
+      "source_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/93/Calisthenics_in_Osdorp.jpg/1280px-Calisthenics_in_Osdorp.jpg?utm_source=commons.wikimedia.org&utm_campaign=gallery&utm_content=thumbnail",
+      "category_tag": "Calisthenics"
+    },
+    {
+      "id": 143,
+      "file_name": "exercise_0143.jpg",
+      "width": 1280,
+      "height": 1700,
+      "source_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/98/Calisthenics_Park_Stuttgart-Bad_Cannstatt_%2854190%29.jpg/1280px-Calisthenics_Park_Stuttgart-Bad_Cannstatt_%2854190%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=gallery&utm_content=thumbnail",
+      "category_tag": "Calisthenics"
+    },
+    {
+      "id": 144,
+      "file_name": "exercise_0144.jpg",
+      "width": 1280,
+      "height": 1700,
+      "source_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ac/Calisthenics_Park_Stuttgart-Bad_Cannstatt_%2856190%29.jpg/1280px-Calisthenics_Park_Stuttgart-Bad_Cannstatt_%2856190%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=gallery&utm_content=thumbnail",
+      "category_tag": "Calisthenics"
+    },
+    {
+      "id": 145,
+      "file_name": "exercise_0145.jpg",
+      "width": 1280,
+      "height": 1700,
+      "source_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f1/Calisthenics_Park_Stuttgart-Bad_Cannstatt_%2887474%29.jpg/1280px-Calisthenics_Park_Stuttgart-Bad_Cannstatt_%2887474%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=gallery&utm_content=thumbnail",
+      "category_tag": "Calisthenics"
+    },
+    {
+      "id": 146,
+      "file_name": "exercise_0146.jpg",
+      "width": 1280,
+      "height": 1700,
+      "source_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/92/Calisthenics_Park_Stuttgart-Bad_Cannstatt_%2898694%29.jpg/1280px-Calisthenics_Park_Stuttgart-Bad_Cannstatt_%2898694%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=gallery&utm_content=thumbnail",
+      "category_tag": "Calisthenics"
+    },
+    {
+      "id": 147,
+      "file_name": "exercise_0147.jpg",
+      "width": 1280,
+      "height": 1700,
+      "source_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dc/Calisthenics_Park_Stuttgart-Bad_Cannstatt.jpg/1280px-Calisthenics_Park_Stuttgart-Bad_Cannstatt.jpg?utm_source=commons.wikimedia.org&utm_campaign=gallery&utm_content=thumbnail",
+      "category_tag": "Calisthenics"
+    },
+    {
+      "id": 148,
+      "file_name": "exercise_0148.jpg",
+      "width": 1280,
+      "height": 1280,
+      "source_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d5/Calisthenics_pictogram.svg/1280px-Calisthenics_pictogram.svg.png?utm_source=commons.wikimedia.org&utm_campaign=gallery&utm_content=thumbnail",
+      "category_tag": "Calisthenics"
+    },
+    {
+      "id": 149,
+      "file_name": "exercise_0149.jpg",
+      "width": 1280,
+      "height": 960,
+      "source_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fe/Calisthenics_station_2.jpg/1280px-Calisthenics_station_2.jpg?utm_source=commons.wikimedia.org&utm_campaign=gallery&utm_content=thumbnail",
+      "category_tag": "Calisthenics"
+    },
+    {
+      "id": 150,
+      "file_name": "exercise_0150.jpg",
+      "width": 1280,
+      "height": 993,
+      "source_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/95/Calisthenics%2C_1867._Granger_Collection.jpg/1280px-Calisthenics%2C_1867._Granger_Collection.jpg?utm_source=commons.wikimedia.org&utm_campaign=gallery&utm_content=thumbnail",
+      "category_tag": "Calisthenics"
+    },
+    {
+      "id": 151,
+      "file_name": "exercise_0151.jpg",
+      "width": 1280,
+      "height": 960,
+      "source_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e7/Calisthenics.JPG/1280px-Calisthenics.JPG?utm_source=commons.wikimedia.org&utm_campaign=gallery&utm_content=thumbnail",
+      "category_tag": "Calisthenics"
+    },
+    {
+      "id": 152,
+      "file_name": "exercise_0152.jpg",
+      "width": 1280,
+      "height": 3939,
+      "source_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1c/Chicago_Colleens_on_April_22%2C_1948%2C_from-_All_American_Girls_Professional_Baseball_League_members_performing_calisthenics_%28cropped%29.jpg/1280px-Chicago_Colleens_on_April_22%2C_1948%2C_from-_All_American_Girls_Professional_Baseball_League_members_performing_calisthenics_%28cropped%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=gallery&utm_content=thumbnail",
+      "category_tag": "Calisthenics"
+    },
+    {
+      "id": 153,
+      "file_name": "exercise_0153.jpg",
+      "width": 1280,
+      "height": 478,
+      "source_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dd/Children%27s_outdoor_gymnasium_circa_19th_Century.jpg/1280px-Children%27s_outdoor_gymnasium_circa_19th_Century.jpg?utm_source=commons.wikimedia.org&utm_campaign=gallery&utm_content=thumbnail",
+      "category_tag": "Calisthenics"
+    },
+    {
+      "id": 154,
+      "file_name": "exercise_0154.jpg",
+      "width": 1280,
+      "height": 1920,
+      "source_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cc/Competici%C3%B3n_de_FreeStyle.jpg/1280px-Competici%C3%B3n_de_FreeStyle.jpg?utm_source=commons.wikimedia.org&utm_campaign=gallery&utm_content=thumbnail",
+      "category_tag": "Calisthenics"
+    },
+    {
+      "id": 155,
+      "file_name": "exercise_0155.jpg",
+      "width": 1280,
+      "height": 1920,
+      "source_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/16/Competici%C3%B3n_de_Fuerza.jpg/1280px-Competici%C3%B3n_de_Fuerza.jpg?utm_source=commons.wikimedia.org&utm_campaign=gallery&utm_content=thumbnail",
+      "category_tag": "Calisthenics"
+    },
+    {
+      "id": 156,
+      "file_name": "exercise_0156.jpg",
+      "width": 1280,
+      "height": 720,
+      "source_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/77/Fitness_Court.jpg/1280px-Fitness_Court.jpg?utm_source=commons.wikimedia.org&utm_campaign=gallery&utm_content=thumbnail",
+      "category_tag": "Calisthenics"
+    },
+    {
+      "id": 157,
+      "file_name": "exercise_0157.jpg",
+      "width": 1280,
+      "height": 758,
+      "source_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/57/Fordham_Football_-_Calisthenics_workout_%281937%29.png/1280px-Fordham_Football_-_Calisthenics_workout_%281937%29.png?utm_source=commons.wikimedia.org&utm_campaign=gallery&utm_content=thumbnail",
+      "category_tag": "Calisthenics"
+    },
+    {
+      "id": 158,
+      "file_name": "exercise_0158.jpg",
+      "width": 1280,
+      "height": 1054,
+      "source_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b9/FR_631136102_Lyc%C3%A9e_de_jeunes_filles_Jeanne_d%27Arc_Clermont_Ferrand.jpg/1280px-FR_631136102_Lyc%C3%A9e_de_jeunes_filles_Jeanne_d%27Arc_Clermont_Ferrand.jpg?utm_source=commons.wikimedia.org&utm_campaign=gallery&utm_content=thumbnail",
+      "category_tag": "Calisthenics"
+    },
+    {
+      "id": 159,
+      "file_name": "exercise_0159.jpg",
+      "width": 1280,
+      "height": 927,
+      "source_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a4/Frances_Benjamin_Johnston%2C_Schoolgirls_doing_calisthenics%2C_ca._1899.jpg/1280px-Frances_Benjamin_Johnston%2C_Schoolgirls_doing_calisthenics%2C_ca._1899.jpg?utm_source=commons.wikimedia.org&utm_campaign=gallery&utm_content=thumbnail",
+      "category_tag": "Calisthenics"
+    },
+    {
+      "id": 160,
+      "file_name": "exercise_0160.jpg",
+      "width": 1280,
+      "height": 2276,
+      "source_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e1/George_Kotsimpos3.png/1280px-George_Kotsimpos3.png?utm_source=commons.wikimedia.org&utm_campaign=gallery&utm_content=thumbnail",
+      "category_tag": "Calisthenics"
+    },
+    {
+      "id": 161,
+      "file_name": "exercise_0161.jpg",
+      "width": 1280,
+      "height": 1284,
+      "source_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/10/Giampaolo_Calvaresi.jpg/1280px-Giampaolo_Calvaresi.jpg?utm_source=commons.wikimedia.org&utm_campaign=gallery&utm_content=thumbnail",
+      "category_tag": "Calisthenics"
+    },
+    {
+      "id": 162,
+      "file_name": "exercise_0162.jpg",
+      "width": 1280,
+      "height": 853,
+      "source_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ce/Hamawi.jpg/1280px-Hamawi.jpg?utm_source=commons.wikimedia.org&utm_campaign=gallery&utm_content=thumbnail",
+      "category_tag": "Calisthenics"
+    },
+    {
+      "id": 163,
+      "file_name": "exercise_0163.jpg",
+      "width": 1280,
+      "height": 607,
+      "source_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e3/Handball_pick-a-back_Ancient_Greece.jpg/1280px-Handball_pick-a-back_Ancient_Greece.jpg?utm_source=commons.wikimedia.org&utm_campaign=gallery&utm_content=thumbnail",
+      "category_tag": "Calisthenics"
+    },
+    {
+      "id": 164,
+      "file_name": "exercise_0164.jpg",
+      "width": 1280,
+      "height": 933,
+      "source_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6b/IMG-20210103-WA0004.jpg/1280px-IMG-20210103-WA0004.jpg?utm_source=commons.wikimedia.org&utm_campaign=gallery&utm_content=thumbnail",
+      "category_tag": "Calisthenics"
+    },
+    {
+      "id": 165,
+      "file_name": "exercise_0165.jpg",
+      "width": 1280,
+      "height": 960,
+      "source_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/10/IMG-20210103-WA0005.jpg/1280px-IMG-20210103-WA0005.jpg?utm_source=commons.wikimedia.org&utm_campaign=gallery&utm_content=thumbnail",
+      "category_tag": "Calisthenics"
+    }
+  ],
+  "annotations": [
+    {
+      "id": 1,
+      "image_id": 1,
+      "category_id": 1,
+      "bbox": [
+        118.35,
+        417.42,
+        1033.41,
+        2588.91
+      ],
+      "area": 2675405.48,
+      "iscrowd": 0,
+      "score": 0.4794
+    },
+    {
+      "id": 2,
+      "image_id": 2,
+      "category_id": 1,
+      "bbox": [
+        27.8,
+        928.51,
+        4691.58,
+        2622.96
+      ],
+      "area": 12305826.68,
+      "iscrowd": 0,
+      "score": 0.6828
+    },
+    {
+      "id": 3,
+      "image_id": 3,
+      "category_id": 1,
+      "bbox": [
+        1769.52,
+        1127.47,
+        2729.66,
+        2109.9
+      ],
+      "area": 5759309.63,
+      "iscrowd": 0,
+      "score": 0.4195
+    },
+    {
+      "id": 4,
+      "image_id": 5,
+      "category_id": 1,
+      "bbox": [
+        184.62,
+        12.26,
+        625.23,
+        1138.25
+      ],
+      "area": 711668.05,
+      "iscrowd": 0,
+      "score": 0.8755
+    },
+    {
+      "id": 5,
+      "image_id": 6,
+      "category_id": 1,
+      "bbox": [
+        32.91,
+        101.79,
+        233.94,
+        592.76
+      ],
+      "area": 138670.27,
+      "iscrowd": 0,
+      "score": 0.4369
+    },
+    {
+      "id": 6,
+      "image_id": 7,
+      "category_id": 1,
+      "bbox": [
+        6.21,
+        216.58,
+        1097.86,
+        617.41
+      ],
+      "area": 677829.74,
+      "iscrowd": 0,
+      "score": 0.6607
+    },
+    {
+      "id": 7,
+      "image_id": 8,
+      "category_id": 1,
+      "bbox": [
+        410.05,
+        260.95,
+        634.65,
+        494.43
+      ],
+      "area": 313790.0,
+      "iscrowd": 0,
+      "score": 0.3741
+    },
+    {
+      "id": 8,
+      "image_id": 10,
+      "category_id": 1,
+      "bbox": [
+        261.34,
+        17.14,
+        890.43,
+        1620.26
+      ],
+      "area": 1442728.11,
+      "iscrowd": 0,
+      "score": 0.8806
+    },
+    {
+      "id": 9,
+      "image_id": 11,
+      "category_id": 1,
+      "bbox": [
+        194.37,
+        184.73,
+        719.11,
+        427.88
+      ],
+      "area": 307692.79,
+      "iscrowd": 0,
+      "score": 0.7623
+    },
+    {
+      "id": 10,
+      "image_id": 12,
+      "category_id": 1,
+      "bbox": [
+        151.04,
+        287.06,
+        1049.21,
+        1247.17
+      ],
+      "area": 1308543.24,
+      "iscrowd": 0,
+      "score": 0.6245
+    },
+    {
+      "id": 11,
+      "image_id": 13,
+      "category_id": 1,
+      "bbox": [
+        380.82,
+        352.68,
+        705.36,
+        1012.05
+      ],
+      "area": 713859.59,
+      "iscrowd": 0,
+      "score": 0.6538
+    },
+    {
+      "id": 12,
+      "image_id": 14,
+      "category_id": 1,
+      "bbox": [
+        116.41,
+        615.97,
+        683.22,
+        1002.25
+      ],
+      "area": 684757.24,
+      "iscrowd": 0,
+      "score": 0.8314
+    },
+    {
+      "id": 13,
+      "image_id": 15,
+      "category_id": 1,
+      "bbox": [
+        113.58,
+        108.91,
+        1060.95,
+        1068.83
+      ],
+      "area": 1133975.19,
+      "iscrowd": 0,
+      "score": 0.4093
+    },
+    {
+      "id": 14,
+      "image_id": 16,
+      "category_id": 1,
+      "bbox": [
+        58.67,
+        894.99,
+        158.83,
+        64.57
+      ],
+      "area": 10255.65,
+      "iscrowd": 0,
+      "score": 0.3716
+    },
+    {
+      "id": 15,
+      "image_id": 17,
+      "category_id": 1,
+      "bbox": [
+        296.34,
+        721.7,
+        968.68,
+        1059.61
+      ],
+      "area": 1026423.01,
+      "iscrowd": 0,
+      "score": 0.6342
+    },
+    {
+      "id": 16,
+      "image_id": 18,
+      "category_id": 1,
+      "bbox": [
+        6.53,
+        0.0,
+        978.64,
+        1916.17
+      ],
+      "area": 1875240.61,
+      "iscrowd": 0,
+      "score": 0.4939
+    },
+    {
+      "id": 17,
+      "image_id": 19,
+      "category_id": 1,
+      "bbox": [
+        0.0,
+        228.47,
+        1278.73,
+        128.13
+      ],
+      "area": 163843.67,
+      "iscrowd": 0,
+      "score": 0.294
+    },
+    {
+      "id": 18,
+      "image_id": 22,
+      "category_id": 1,
+      "bbox": [
+        202.07,
+        256.43,
+        674.56,
+        1675.08
+      ],
+      "area": 1129941.96,
+      "iscrowd": 0,
+      "score": 0.6521
+    },
+    {
+      "id": 19,
+      "image_id": 23,
+      "category_id": 1,
+      "bbox": [
+        0.22,
+        0.0,
+        1279.78,
+        638.92
+      ],
+      "area": 817677.04,
+      "iscrowd": 0,
+      "score": 0.3874
+    },
+    {
+      "id": 20,
+      "image_id": 24,
+      "category_id": 1,
+      "bbox": [
+        709.68,
+        165.63,
+        376.92,
+        1103.42
+      ],
+      "area": 415901.07,
+      "iscrowd": 0,
+      "score": 0.5862
+    },
+    {
+      "id": 21,
+      "image_id": 25,
+      "category_id": 1,
+      "bbox": [
+        790.3,
+        144.61,
+        415.43,
+        820.49
+      ],
+      "area": 340856.16,
+      "iscrowd": 0,
+      "score": 0.4363
+    },
+    {
+      "id": 22,
+      "image_id": 26,
+      "category_id": 1,
+      "bbox": [
+        161.74,
+        304.47,
+        205.87,
+        488.02
+      ],
+      "area": 100468.68,
+      "iscrowd": 0,
+      "score": 0.7474
+    },
+    {
+      "id": 23,
+      "image_id": 27,
+      "category_id": 1,
+      "bbox": [
+        374.27,
+        151.68,
+        519.5,
+        1378.17
+      ],
+      "area": 715959.32,
+      "iscrowd": 0,
+      "score": 0.7824
+    },
+    {
+      "id": 24,
+      "image_id": 28,
+      "category_id": 1,
+      "bbox": [
+        441.3,
+        0.0,
+        834.69,
+        1915.73
+      ],
+      "area": 1599040.67,
+      "iscrowd": 0,
+      "score": 0.5361
+    },
+    {
+      "id": 25,
+      "image_id": 29,
+      "category_id": 1,
+      "bbox": [
+        73.57,
+        955.51,
+        183.7,
+        569.85
+      ],
+      "area": 104681.44,
+      "iscrowd": 0,
+      "score": 0.5829
+    },
+    {
+      "id": 26,
+      "image_id": 30,
+      "category_id": 1,
+      "bbox": [
+        336.14,
+        483.29,
+        89.77,
+        282.97
+      ],
+      "area": 25402.22,
+      "iscrowd": 0,
+      "score": 0.6039
+    },
+    {
+      "id": 27,
+      "image_id": 31,
+      "category_id": 1,
+      "bbox": [
+        631.61,
+        75.34,
+        346.46,
+        761.59
+      ],
+      "area": 263860.47,
+      "iscrowd": 0,
+      "score": 0.6022
+    },
+    {
+      "id": 28,
+      "image_id": 32,
+      "category_id": 1,
+      "bbox": [
+        389.18,
+        533.11,
+        583.3,
+        1257.62
+      ],
+      "area": 733569.75,
+      "iscrowd": 0,
+      "score": 0.6994
+    },
+    {
+      "id": 29,
+      "image_id": 33,
+      "category_id": 1,
+      "bbox": [
+        365.31,
+        212.66,
+        577.55,
+        1492.3
+      ],
+      "area": 861877.86,
+      "iscrowd": 0,
+      "score": 0.6919
+    },
+    {
+      "id": 30,
+      "image_id": 34,
+      "category_id": 1,
+      "bbox": [
+        443.98,
+        503.81,
+        532.05,
+        1180.24
+      ],
+      "area": 627946.69,
+      "iscrowd": 0,
+      "score": 0.7128
+    },
+    {
+      "id": 31,
+      "image_id": 35,
+      "category_id": 1,
+      "bbox": [
+        418.19,
+        109.57,
+        517.29,
+        1503.57
+      ],
+      "area": 777781.73,
+      "iscrowd": 0,
+      "score": 0.7028
+    },
+    {
+      "id": 32,
+      "image_id": 36,
+      "category_id": 1,
+      "bbox": [
+        83.34,
+        527.73,
+        973.88,
+        1269.83
+      ],
+      "area": 1236662.04,
+      "iscrowd": 0,
+      "score": 0.6974
+    },
+    {
+      "id": 33,
+      "image_id": 37,
+      "category_id": 1,
+      "bbox": [
+        52.3,
+        3.99,
+        650.29,
+        706.4
+      ],
+      "area": 459364.86,
+      "iscrowd": 0,
+      "score": 0.55
+    },
+    {
+      "id": 34,
+      "image_id": 38,
+      "category_id": 1,
+      "bbox": [
+        40.65,
+        756.81,
+        1165.21,
+        933.18
+      ],
+      "area": 1087350.67,
+      "iscrowd": 0,
+      "score": 0.583
+    },
+    {
+      "id": 35,
+      "image_id": 39,
+      "category_id": 1,
+      "bbox": [
+        6.23,
+        162.85,
+        772.6,
+        608.67
+      ],
+      "area": 470258.44,
+      "iscrowd": 0,
+      "score": 0.5717
+    },
+    {
+      "id": 36,
+      "image_id": 40,
+      "category_id": 1,
+      "bbox": [
+        144.55,
+        2.51,
+        809.28,
+        1917.49
+      ],
+      "area": 1551786.31,
+      "iscrowd": 0,
+      "score": 0.4701
+    },
+    {
+      "id": 37,
+      "image_id": 41,
+      "category_id": 1,
+      "bbox": [
+        32.06,
+        221.21,
+        421.41,
+        770.02
+      ],
+      "area": 324494.13,
+      "iscrowd": 0,
+      "score": 0.5702
+    },
+    {
+      "id": 38,
+      "image_id": 42,
+      "category_id": 1,
+      "bbox": [
+        49.42,
+        121.3,
+        282.57,
+        767.95
+      ],
+      "area": 216999.63,
+      "iscrowd": 0,
+      "score": 0.5126
+    },
+    {
+      "id": 39,
+      "image_id": 43,
+      "category_id": 1,
+      "bbox": [
+        1.2,
+        111.86,
+        298.03,
+        773.69
+      ],
+      "area": 230582.83,
+      "iscrowd": 0,
+      "score": 0.5218
+    },
+    {
+      "id": 40,
+      "image_id": 44,
+      "category_id": 1,
+      "bbox": [
+        701.05,
+        549.52,
+        401.75,
+        521.55
+      ],
+      "area": 209532.71,
+      "iscrowd": 0,
+      "score": 0.5353
+    },
+    {
+      "id": 41,
+      "image_id": 45,
+      "category_id": 1,
+      "bbox": [
+        537.69,
+        117.93,
+        281.6,
+        367.7
+      ],
+      "area": 103544.32,
+      "iscrowd": 0,
+      "score": 0.4181
+    },
+    {
+      "id": 42,
+      "image_id": 46,
+      "category_id": 1,
+      "bbox": [
+        303.01,
+        497.26,
+        655.74,
+        1158.08
+      ],
+      "area": 759399.38,
+      "iscrowd": 0,
+      "score": 0.4116
+    },
+    {
+      "id": 43,
+      "image_id": 47,
+      "category_id": 1,
+      "bbox": [
+        73.42,
+        318.93,
+        60.41,
+        214.44
+      ],
+      "area": 12954.32,
+      "iscrowd": 0,
+      "score": 0.4496
+    },
+    {
+      "id": 44,
+      "image_id": 48,
+      "category_id": 1,
+      "bbox": [
+        777.92,
+        54.85,
+        444.48,
+        526.52
+      ],
+      "area": 234027.61,
+      "iscrowd": 0,
+      "score": 0.7631
+    },
+    {
+      "id": 45,
+      "image_id": 49,
+      "category_id": 1,
+      "bbox": [
+        459.84,
+        668.39,
+        319.59,
+        1126.24
+      ],
+      "area": 359935.04,
+      "iscrowd": 0,
+      "score": 0.6325
+    },
+    {
+      "id": 46,
+      "image_id": 50,
+      "category_id": 1,
+      "bbox": [
+        439.82,
+        126.46,
+        544.26,
+        1127.84
+      ],
+      "area": 613838.2,
+      "iscrowd": 0,
+      "score": 0.7286
+    },
+    {
+      "id": 47,
+      "image_id": 51,
+      "category_id": 1,
+      "bbox": [
+        489.93,
+        239.29,
+        405.55,
+        534.85
+      ],
+      "area": 216908.42,
+      "iscrowd": 0,
+      "score": 0.5485
+    },
+    {
+      "id": 48,
+      "image_id": 52,
+      "category_id": 1,
+      "bbox": [
+        409.0,
+        44.03,
+        828.3,
+        791.57
+      ],
+      "area": 655657.43,
+      "iscrowd": 0,
+      "score": 0.4735
+    },
+    {
+      "id": 49,
+      "image_id": 53,
+      "category_id": 1,
+      "bbox": [
+        141.83,
+        42.02,
+        813.77,
+        794.58
+      ],
+      "area": 646605.37,
+      "iscrowd": 0,
+      "score": 0.6412
+    },
+    {
+      "id": 50,
+      "image_id": 54,
+      "category_id": 1,
+      "bbox": [
+        56.44,
+        6.87,
+        1005.87,
+        842.56
+      ],
+      "area": 847505.83,
+      "iscrowd": 0,
+      "score": 0.4336
+    },
+    {
+      "id": 51,
+      "image_id": 55,
+      "category_id": 1,
+      "bbox": [
+        93.37,
+        1.95,
+        788.66,
+        844.1
+      ],
+      "area": 665707.91,
+      "iscrowd": 0,
+      "score": 0.5098
+    },
+    {
+      "id": 52,
+      "image_id": 56,
+      "category_id": 1,
+      "bbox": [
+        204.04,
+        1.81,
+        1070.23,
+        1404.22
+      ],
+      "area": 1502838.37,
+      "iscrowd": 0,
+      "score": 0.623
+    },
+    {
+      "id": 53,
+      "image_id": 57,
+      "category_id": 1,
+      "bbox": [
+        173.5,
+        0.39,
+        839.08,
+        991.64
+      ],
+      "area": 832065.29,
+      "iscrowd": 0,
+      "score": 0.7249
+    },
+    {
+      "id": 54,
+      "image_id": 58,
+      "category_id": 1,
+      "bbox": [
+        39.36,
+        409.51,
+        386.56,
+        1270.39
+      ],
+      "area": 491081.96,
+      "iscrowd": 0,
+      "score": 0.7411
+    },
+    {
+      "id": 55,
+      "image_id": 59,
+      "category_id": 1,
+      "bbox": [
+        140.94,
+        249.44,
+        419.65,
+        665.54
+      ],
+      "area": 279293.86,
+      "iscrowd": 0,
+      "score": 0.8119
+    },
+    {
+      "id": 56,
+      "image_id": 60,
+      "category_id": 1,
+      "bbox": [
+        235.21,
+        7.04,
+        733.7,
+        746.77
+      ],
+      "area": 547905.15,
+      "iscrowd": 0,
+      "score": 0.4684
+    },
+    {
+      "id": 57,
+      "image_id": 61,
+      "category_id": 1,
+      "bbox": [
+        374.99,
+        461.39,
+        611.82,
+        946.09
+      ],
+      "area": 578836.78,
+      "iscrowd": 0,
+      "score": 0.7387
+    },
+    {
+      "id": 58,
+      "image_id": 62,
+      "category_id": 1,
+      "bbox": [
+        431.06,
+        250.35,
+        386.23,
+        1105.84
+      ],
+      "area": 427108.58,
+      "iscrowd": 0,
+      "score": 0.7574
+    },
+    {
+      "id": 59,
+      "image_id": 63,
+      "category_id": 1,
+      "bbox": [
+        374.14,
+        485.52,
+        695.09,
+        932.6
+      ],
+      "area": 648240.93,
+      "iscrowd": 0,
+      "score": 0.6877
+    },
+    {
+      "id": 60,
+      "image_id": 64,
+      "category_id": 1,
+      "bbox": [
+        523.72,
+        88.32,
+        382.04,
+        575.46
+      ],
+      "area": 219848.74,
+      "iscrowd": 0,
+      "score": 0.5393
+    },
+    {
+      "id": 61,
+      "image_id": 65,
+      "category_id": 1,
+      "bbox": [
+        8.07,
+        50.97,
+        1254.99,
+        1864.05
+      ],
+      "area": 2339364.11,
+      "iscrowd": 0,
+      "score": 0.7236
+    },
+    {
+      "id": 62,
+      "image_id": 66,
+      "category_id": 1,
+      "bbox": [
+        184.27,
+        103.58,
+        842.16,
+        2253.89
+      ],
+      "area": 1898136.0,
+      "iscrowd": 0,
+      "score": 0.9023
+    },
+    {
+      "id": 63,
+      "image_id": 67,
+      "category_id": 1,
+      "bbox": [
+        397.62,
+        138.33,
+        463.56,
+        701.47
+      ],
+      "area": 325173.43,
+      "iscrowd": 0,
+      "score": 0.533
+    },
+    {
+      "id": 64,
+      "image_id": 68,
+      "category_id": 1,
+      "bbox": [
+        365.73,
+        577.28,
+        425.6,
+        1126.85
+      ],
+      "area": 479587.36,
+      "iscrowd": 0,
+      "score": 0.3466
+    },
+    {
+      "id": 65,
+      "image_id": 69,
+      "category_id": 1,
+      "bbox": [
+        377.74,
+        239.08,
+        529.57,
+        679.57
+      ],
+      "area": 359879.88,
+      "iscrowd": 0,
+      "score": 0.5772
+    },
+    {
+      "id": 66,
+      "image_id": 70,
+      "category_id": 1,
+      "bbox": [
+        175.09,
+        198.23,
+        1015.5,
+        1394.04
+      ],
+      "area": 1415647.62,
+      "iscrowd": 0,
+      "score": 0.5598
+    },
+    {
+      "id": 67,
+      "image_id": 71,
+      "category_id": 1,
+      "bbox": [
+        372.21,
+        370.78,
+        800.36,
+        551.22
+      ],
+      "area": 441174.44,
+      "iscrowd": 0,
+      "score": 0.8566
+    },
+    {
+      "id": 68,
+      "image_id": 72,
+      "category_id": 1,
+      "bbox": [
+        38.82,
+        572.67,
+        1017.55,
+        1018.8
+      ],
+      "area": 1036679.94,
+      "iscrowd": 0,
+      "score": 0.6834
+    },
+    {
+      "id": 69,
+      "image_id": 73,
+      "category_id": 1,
+      "bbox": [
+        483.1,
+        231.99,
+        686.47,
+        616.75
+      ],
+      "area": 423380.37,
+      "iscrowd": 0,
+      "score": 0.663
+    },
+    {
+      "id": 70,
+      "image_id": 74,
+      "category_id": 1,
+      "bbox": [
+        191.03,
+        149.37,
+        719.73,
+        558.31
+      ],
+      "area": 401832.46,
+      "iscrowd": 0,
+      "score": 0.3227
+    },
+    {
+      "id": 71,
+      "image_id": 75,
+      "category_id": 1,
+      "bbox": [
+        329.75,
+        26.02,
+        567.98,
+        1702.87
+      ],
+      "area": 967196.1,
+      "iscrowd": 0,
+      "score": 0.4655
+    },
+    {
+      "id": 72,
+      "image_id": 76,
+      "category_id": 1,
+      "bbox": [
+        447.0,
+        274.49,
+        396.64,
+        1429.96
+      ],
+      "area": 567179.33,
+      "iscrowd": 0,
+      "score": 0.4834
+    },
+    {
+      "id": 73,
+      "image_id": 77,
+      "category_id": 1,
+      "bbox": [
+        458.71,
+        78.5,
+        527.11,
+        753.58
+      ],
+      "area": 397219.55,
+      "iscrowd": 0,
+      "score": 0.5242
+    },
+    {
+      "id": 74,
+      "image_id": 78,
+      "category_id": 1,
+      "bbox": [
+        812.71,
+        135.86,
+        244.72,
+        675.86
+      ],
+      "area": 165396.46,
+      "iscrowd": 0,
+      "score": 0.697
+    },
+    {
+      "id": 75,
+      "image_id": 79,
+      "category_id": 1,
+      "bbox": [
+        265.3,
+        11.56,
+        1011.81,
+        854.82
+      ],
+      "area": 864915.42,
+      "iscrowd": 0,
+      "score": 0.4309
+    },
+    {
+      "id": 76,
+      "image_id": 80,
+      "category_id": 1,
+      "bbox": [
+        440.7,
+        105.95,
+        386.11,
+        729.34
+      ],
+      "area": 281605.47,
+      "iscrowd": 0,
+      "score": 0.6382
+    },
+    {
+      "id": 77,
+      "image_id": 81,
+      "category_id": 1,
+      "bbox": [
+        347.89,
+        655.67,
+        566.06,
+        942.8
+      ],
+      "area": 533681.37,
+      "iscrowd": 0,
+      "score": 0.7194
+    },
+    {
+      "id": 78,
+      "image_id": 82,
+      "category_id": 1,
+      "bbox": [
+        705.92,
+        540.69,
+        338.06,
+        314.52
+      ],
+      "area": 106326.63,
+      "iscrowd": 0,
+      "score": 0.5131
+    },
+    {
+      "id": 79,
+      "image_id": 83,
+      "category_id": 1,
+      "bbox": [
+        19.77,
+        17.21,
+        1103.14,
+        1700.01
+      ],
+      "area": 1875349.03,
+      "iscrowd": 0,
+      "score": 0.5457
+    },
+    {
+      "id": 80,
+      "image_id": 84,
+      "category_id": 1,
+      "bbox": [
+        186.24,
+        120.63,
+        832.24,
+        718.75
+      ],
+      "area": 598172.5,
+      "iscrowd": 0,
+      "score": 0.5218
+    },
+    {
+      "id": 81,
+      "image_id": 85,
+      "category_id": 1,
+      "bbox": [
+        422.95,
+        0.0,
+        856.39,
+        952.84
+      ],
+      "area": 816002.65,
+      "iscrowd": 0,
+      "score": 0.6902
+    },
+    {
+      "id": 82,
+      "image_id": 86,
+      "category_id": 1,
+      "bbox": [
+        321.07,
+        238.45,
+        826.38,
+        1983.76
+      ],
+      "area": 1639339.59,
+      "iscrowd": 0,
+      "score": 0.5774
+    },
+    {
+      "id": 83,
+      "image_id": 87,
+      "category_id": 1,
+      "bbox": [
+        639.31,
+        54.33,
+        598.3,
+        242.16
+      ],
+      "area": 144884.33,
+      "iscrowd": 0,
+      "score": 0.631
+    },
+    {
+      "id": 84,
+      "image_id": 88,
+      "category_id": 1,
+      "bbox": [
+        6.8,
+        444.95,
+        1258.61,
+        1471.36
+      ],
+      "area": 1851868.41,
+      "iscrowd": 0,
+      "score": 0.6334
+    },
+    {
+      "id": 85,
+      "image_id": 89,
+      "category_id": 1,
+      "bbox": [
+        456.19,
+        207.24,
+        387.29,
+        633.82
+      ],
+      "area": 245472.15,
+      "iscrowd": 0,
+      "score": 0.5112
+    },
+    {
+      "id": 86,
+      "image_id": 90,
+      "category_id": 1,
+      "bbox": [
+        226.76,
+        224.4,
+        188.28,
+        533.6
+      ],
+      "area": 100466.21,
+      "iscrowd": 0,
+      "score": 0.5185
+    },
+    {
+      "id": 87,
+      "image_id": 91,
+      "category_id": 1,
+      "bbox": [
+        18.23,
+        89.92,
+        1229.08,
+        1045.78
+      ],
+      "area": 1285347.28,
+      "iscrowd": 0,
+      "score": 0.6072
+    },
+    {
+      "id": 88,
+      "image_id": 92,
+      "category_id": 1,
+      "bbox": [
+        811.47,
+        16.61,
+        425.21,
+        855.74
+      ],
+      "area": 363869.21,
+      "iscrowd": 0,
+      "score": 0.672
+    },
+    {
+      "id": 89,
+      "image_id": 93,
+      "category_id": 1,
+      "bbox": [
+        3.83,
+        19.04,
+        937.63,
+        819.25
+      ],
+      "area": 768153.38,
+      "iscrowd": 0,
+      "score": 0.5193
+    },
+    {
+      "id": 90,
+      "image_id": 94,
+      "category_id": 1,
+      "bbox": [
+        267.48,
+        15.69,
+        733.95,
+        794.48
+      ],
+      "area": 583108.6,
+      "iscrowd": 0,
+      "score": 0.7062
+    },
+    {
+      "id": 91,
+      "image_id": 95,
+      "category_id": 1,
+      "bbox": [
+        633.64,
+        225.2,
+        411.58,
+        612.52
+      ],
+      "area": 252100.98,
+      "iscrowd": 0,
+      "score": 0.5057
+    },
+    {
+      "id": 92,
+      "image_id": 96,
+      "category_id": 1,
+      "bbox": [
+        425.65,
+        75.95,
+        236.23,
+        571.53
+      ],
+      "area": 135012.53,
+      "iscrowd": 0,
+      "score": 0.5626
+    },
+    {
+      "id": 93,
+      "image_id": 97,
+      "category_id": 1,
+      "bbox": [
+        180.56,
+        53.64,
+        375.18,
+        787.84
+      ],
+      "area": 295581.81,
+      "iscrowd": 0,
+      "score": 0.517
+    },
+    {
+      "id": 94,
+      "image_id": 98,
+      "category_id": 1,
+      "bbox": [
+        1074.03,
+        307.96,
+        158.77,
+        434.07
+      ],
+      "area": 68917.29,
+      "iscrowd": 0,
+      "score": 0.4679
+    },
+    {
+      "id": 95,
+      "image_id": 99,
+      "category_id": 1,
+      "bbox": [
+        222.03,
+        340.08,
+        665.97,
+        1589.34
+      ],
+      "area": 1058452.76,
+      "iscrowd": 0,
+      "score": 0.4187
+    },
+    {
+      "id": 96,
+      "image_id": 101,
+      "category_id": 1,
+      "bbox": [
+        401.53,
+        815.5,
+        408.52,
+        1301.54
+      ],
+      "area": 531705.12,
+      "iscrowd": 0,
+      "score": 0.8429
+    },
+    {
+      "id": 97,
+      "image_id": 102,
+      "category_id": 1,
+      "bbox": [
+        393.67,
+        188.09,
+        445.86,
+        258.99
+      ],
+      "area": 115473.28,
+      "iscrowd": 0,
+      "score": 0.441
+    },
+    {
+      "id": 98,
+      "image_id": 103,
+      "category_id": 1,
+      "bbox": [
+        253.47,
+        53.61,
+        936.15,
+        1647.62
+      ],
+      "area": 1542419.46,
+      "iscrowd": 0,
+      "score": 0.4088
+    },
+    {
+      "id": 99,
+      "image_id": 104,
+      "category_id": 1,
+      "bbox": [
+        382.89,
+        292.37,
+        294.39,
+        422.18
+      ],
+      "area": 124285.57,
+      "iscrowd": 0,
+      "score": 0.5198
+    },
+    {
+      "id": 100,
+      "image_id": 105,
+      "category_id": 1,
+      "bbox": [
+        165.94,
+        8.87,
+        971.93,
+        2106.65
+      ],
+      "area": 2047516.33,
+      "iscrowd": 0,
+      "score": 0.6532
+    },
+    {
+      "id": 101,
+      "image_id": 106,
+      "category_id": 1,
+      "bbox": [
+        478.36,
+        31.86,
+        374.43,
+        798.99
+      ],
+      "area": 299165.83,
+      "iscrowd": 0,
+      "score": 0.5551
+    },
+    {
+      "id": 102,
+      "image_id": 107,
+      "category_id": 1,
+      "bbox": [
+        254.83,
+        585.73,
+        664.28,
+        917.79
+      ],
+      "area": 609669.54,
+      "iscrowd": 0,
+      "score": 0.8412
+    },
+    {
+      "id": 103,
+      "image_id": 108,
+      "category_id": 1,
+      "bbox": [
+        310.79,
+        346.52,
+        574.84,
+        1124.51
+      ],
+      "area": 646413.33,
+      "iscrowd": 0,
+      "score": 0.8546
+    },
+    {
+      "id": 104,
+      "image_id": 109,
+      "category_id": 1,
+      "bbox": [
+        255.26,
+        587.6,
+        662.3,
+        913.83
+      ],
+      "area": 605229.61,
+      "iscrowd": 0,
+      "score": 0.6179
+    },
+    {
+      "id": 105,
+      "image_id": 110,
+      "category_id": 1,
+      "bbox": [
+        308.16,
+        348.25,
+        577.37,
+        1118.15
+      ],
+      "area": 645586.27,
+      "iscrowd": 0,
+      "score": 0.7928
+    },
+    {
+      "id": 106,
+      "image_id": 111,
+      "category_id": 1,
+      "bbox": [
+        501.97,
+        313.2,
+        231.37,
+        286.41
+      ],
+      "area": 66266.68,
+      "iscrowd": 0,
+      "score": 0.7093
+    },
+    {
+      "id": 107,
+      "image_id": 112,
+      "category_id": 1,
+      "bbox": [
+        3.75,
+        202.8,
+        1119.61,
+        745.91
+      ],
+      "area": 835128.3,
+      "iscrowd": 0,
+      "score": 0.4874
+    },
+    {
+      "id": 108,
+      "image_id": 113,
+      "category_id": 1,
+      "bbox": [
+        336.77,
+        129.14,
+        563.75,
+        693.22
+      ],
+      "area": 390802.78,
+      "iscrowd": 0,
+      "score": 0.6038
+    },
+    {
+      "id": 109,
+      "image_id": 114,
+      "category_id": 1,
+      "bbox": [
+        356.51,
+        149.2,
+        569.34,
+        668.7
+      ],
+      "area": 380717.66,
+      "iscrowd": 0,
+      "score": 0.6388
+    },
+    {
+      "id": 110,
+      "image_id": 115,
+      "category_id": 1,
+      "bbox": [
+        394.82,
+        53.87,
+        883.3,
+        769.17
+      ],
+      "area": 679407.86,
+      "iscrowd": 0,
+      "score": 0.504
+    },
+    {
+      "id": 111,
+      "image_id": 116,
+      "category_id": 1,
+      "bbox": [
+        240.16,
+        202.27,
+        950.36,
+        1706.28
+      ],
+      "area": 1621580.26,
+      "iscrowd": 0,
+      "score": 0.4699
+    },
+    {
+      "id": 112,
+      "image_id": 117,
+      "category_id": 1,
+      "bbox": [
+        323.59,
+        110.0,
+        499.75,
+        890.1
+      ],
+      "area": 444827.48,
+      "iscrowd": 0,
+      "score": 0.4994
+    },
+    {
+      "id": 113,
+      "image_id": 118,
+      "category_id": 1,
+      "bbox": [
+        967.45,
+        81.36,
+        274.88,
+        736.62
+      ],
+      "area": 202482.11,
+      "iscrowd": 0,
+      "score": 0.6889
+    },
+    {
+      "id": 114,
+      "image_id": 119,
+      "category_id": 1,
+      "bbox": [
+        382.74,
+        249.02,
+        662.13,
+        1668.52
+      ],
+      "area": 1104777.15,
+      "iscrowd": 0,
+      "score": 0.8056
+    },
+    {
+      "id": 115,
+      "image_id": 120,
+      "category_id": 1,
+      "bbox": [
+        0.0,
+        722.86,
+        294.56,
+        1065.71
+      ],
+      "area": 313915.54,
+      "iscrowd": 0,
+      "score": 0.379
+    },
+    {
+      "id": 116,
+      "image_id": 121,
+      "category_id": 1,
+      "bbox": [
+        818.15,
+        323.74,
+        378.16,
+        1152.17
+      ],
+      "area": 435704.61,
+      "iscrowd": 0,
+      "score": 0.5009
+    },
+    {
+      "id": 117,
+      "image_id": 122,
+      "category_id": 1,
+      "bbox": [
+        735.27,
+        361.13,
+        393.0,
+        1409.73
+      ],
+      "area": 554023.89,
+      "iscrowd": 0,
+      "score": 0.4333
+    },
+    {
+      "id": 118,
+      "image_id": 123,
+      "category_id": 1,
+      "bbox": [
+        778.98,
+        252.41,
+        473.17,
+        421.36
+      ],
+      "area": 199374.91,
+      "iscrowd": 0,
+      "score": 0.5184
+    },
+    {
+      "id": 119,
+      "image_id": 124,
+      "category_id": 1,
+      "bbox": [
+        108.06,
+        392.91,
+        664.44,
+        1392.52
+      ],
+      "area": 925245.99,
+      "iscrowd": 0,
+      "score": 0.4181
+    },
+    {
+      "id": 120,
+      "image_id": 125,
+      "category_id": 1,
+      "bbox": [
+        1043.98,
+        512.96,
+        148.9,
+        214.67
+      ],
+      "area": 31964.36,
+      "iscrowd": 0,
+      "score": 0.454
+    },
+    {
+      "id": 121,
+      "image_id": 126,
+      "category_id": 1,
+      "bbox": [
+        922.35,
+        334.51,
+        198.13,
+        543.6
+      ],
+      "area": 107703.47,
+      "iscrowd": 0,
+      "score": 0.5823
+    },
+    {
+      "id": 122,
+      "image_id": 127,
+      "category_id": 1,
+      "bbox": [
+        692.17,
+        275.71,
+        49.29,
+        115.81
+      ],
+      "area": 5708.27,
+      "iscrowd": 0,
+      "score": 0.3437
+    },
+    {
+      "id": 123,
+      "image_id": 128,
+      "category_id": 1,
+      "bbox": [
+        883.8,
+        307.26,
+        58.09,
+        151.89
+      ],
+      "area": 8823.29,
+      "iscrowd": 0,
+      "score": 0.4207
+    },
+    {
+      "id": 124,
+      "image_id": 129,
+      "category_id": 1,
+      "bbox": [
+        112.23,
+        369.56,
+        256.21,
+        538.36
+      ],
+      "area": 137933.22,
+      "iscrowd": 0,
+      "score": 0.6373
+    },
+    {
+      "id": 125,
+      "image_id": 130,
+      "category_id": 1,
+      "bbox": [
+        126.49,
+        294.72,
+        876.83,
+        300.74
+      ],
+      "area": 263697.85,
+      "iscrowd": 0,
+      "score": 0.3688
+    },
+    {
+      "id": 126,
+      "image_id": 131,
+      "category_id": 1,
+      "bbox": [
+        4.57,
+        371.64,
+        207.13,
+        154.26
+      ],
+      "area": 31951.87,
+      "iscrowd": 0,
+      "score": 0.6225
+    },
+    {
+      "id": 127,
+      "image_id": 132,
+      "category_id": 1,
+      "bbox": [
+        684.31,
+        779.9,
+        103.3,
+        141.83
+      ],
+      "area": 14651.04,
+      "iscrowd": 0,
+      "score": 0.3825
+    },
+    {
+      "id": 128,
+      "image_id": 133,
+      "category_id": 1,
+      "bbox": [
+        255.79,
+        504.4,
+        119.64,
+        141.45
+      ],
+      "area": 16923.08,
+      "iscrowd": 0,
+      "score": 0.4451
+    },
+    {
+      "id": 129,
+      "image_id": 134,
+      "category_id": 1,
+      "bbox": [
+        180.47,
+        614.4,
+        52.75,
+        136.58
+      ],
+      "area": 7204.6,
+      "iscrowd": 0,
+      "score": 0.5629
+    },
+    {
+      "id": 130,
+      "image_id": 135,
+      "category_id": 1,
+      "bbox": [
+        413.17,
+        21.02,
+        358.06,
+        1074.85
+      ],
+      "area": 384860.79,
+      "iscrowd": 0,
+      "score": 0.9177
+    },
+    {
+      "id": 131,
+      "image_id": 136,
+      "category_id": 1,
+      "bbox": [
+        66.24,
+        205.83,
+        893.2,
+        1251.82
+      ],
+      "area": 1118125.62,
+      "iscrowd": 0,
+      "score": 0.6959
+    },
+    {
+      "id": 132,
+      "image_id": 137,
+      "category_id": 1,
+      "bbox": [
+        109.05,
+        871.49,
+        185.88,
+        565.89
+      ],
+      "area": 105187.63,
+      "iscrowd": 0,
+      "score": 0.7136
+    },
+    {
+      "id": 133,
+      "image_id": 138,
+      "category_id": 1,
+      "bbox": [
+        113.0,
+        421.77,
+        119.67,
+        331.54
+      ],
+      "area": 39675.39,
+      "iscrowd": 0,
+      "score": 0.5157
+    },
+    {
+      "id": 134,
+      "image_id": 139,
+      "category_id": 1,
+      "bbox": [
+        134.63,
+        116.5,
+        1013.83,
+        1038.46
+      ],
+      "area": 1052821.9,
+      "iscrowd": 0,
+      "score": 0.3986
+    },
+    {
+      "id": 135,
+      "image_id": 140,
+      "category_id": 1,
+      "bbox": [
+        317.42,
+        634.67,
+        219.11,
+        704.89
+      ],
+      "area": 154448.45,
+      "iscrowd": 0,
+      "score": 0.587
+    },
+    {
+      "id": 136,
+      "image_id": 141,
+      "category_id": 1,
+      "bbox": [
+        471.56,
+        561.9,
+        124.08,
+        278.24
+      ],
+      "area": 34524.02,
+      "iscrowd": 0,
+      "score": 0.4077
+    },
+    {
+      "id": 137,
+      "image_id": 143,
+      "category_id": 1,
+      "bbox": [
+        433.73,
+        843.62,
+        50.67,
+        93.56
+      ],
+      "area": 4740.69,
+      "iscrowd": 0,
+      "score": 0.317
+    },
+    {
+      "id": 138,
+      "image_id": 146,
+      "category_id": 1,
+      "bbox": [
+        1172.9,
+        839.61,
+        35.72,
+        61.07
+      ],
+      "area": 2181.42,
+      "iscrowd": 0,
+      "score": 0.3052
+    },
+    {
+      "id": 139,
+      "image_id": 148,
+      "category_id": 1,
+      "bbox": [
+        0.0,
+        0.0,
+        1278.88,
+        1277.33
+      ],
+      "area": 1633551.79,
+      "iscrowd": 0,
+      "score": 0.3477
+    },
+    {
+      "id": 140,
+      "image_id": 150,
+      "category_id": 1,
+      "bbox": [
+        510.0,
+        253.25,
+        232.66,
+        609.78
+      ],
+      "area": 141871.41,
+      "iscrowd": 0,
+      "score": 0.6749
+    },
+    {
+      "id": 141,
+      "image_id": 151,
+      "category_id": 1,
+      "bbox": [
+        44.74,
+        332.12,
+        125.91,
+        359.46
+      ],
+      "area": 45259.61,
+      "iscrowd": 0,
+      "score": 0.4483
+    },
+    {
+      "id": 142,
+      "image_id": 152,
+      "category_id": 1,
+      "bbox": [
+        155.48,
+        1566.96,
+        806.5,
+        2324.36
+      ],
+      "area": 1874596.34,
+      "iscrowd": 0,
+      "score": 0.7191
+    },
+    {
+      "id": 143,
+      "image_id": 153,
+      "category_id": 1,
+      "bbox": [
+        963.37,
+        126.74,
+        250.1,
+        210.7
+      ],
+      "area": 52696.07,
+      "iscrowd": 0,
+      "score": 0.3937
+    },
+    {
+      "id": 144,
+      "image_id": 154,
+      "category_id": 1,
+      "bbox": [
+        366.87,
+        963.31,
+        425.77,
+        213.23
+      ],
+      "area": 90786.94,
+      "iscrowd": 0,
+      "score": 0.7353
+    },
+    {
+      "id": 145,
+      "image_id": 155,
+      "category_id": 1,
+      "bbox": [
+        615.02,
+        888.08,
+        361.65,
+        907.2
+      ],
+      "area": 328088.88,
+      "iscrowd": 0,
+      "score": 0.7026
+    },
+    {
+      "id": 146,
+      "image_id": 157,
+      "category_id": 1,
+      "bbox": [
+        304.24,
+        192.0,
+        48.82,
+        69.83
+      ],
+      "area": 3409.1,
+      "iscrowd": 0,
+      "score": 0.3558
+    },
+    {
+      "id": 147,
+      "image_id": 158,
+      "category_id": 1,
+      "bbox": [
+        295.86,
+        502.67,
+        115.1,
+        223.73
+      ],
+      "area": 25751.32,
+      "iscrowd": 0,
+      "score": 0.4588
+    },
+    {
+      "id": 148,
+      "image_id": 159,
+      "category_id": 1,
+      "bbox": [
+        134.0,
+        490.14,
+        336.27,
+        409.48
+      ],
+      "area": 137695.84,
+      "iscrowd": 0,
+      "score": 0.4372
+    },
+    {
+      "id": 149,
+      "image_id": 160,
+      "category_id": 1,
+      "bbox": [
+        98.81,
+        52.11,
+        1111.36,
+        2216.18
+      ],
+      "area": 2462973.8,
+      "iscrowd": 0,
+      "score": 0.6307
+    },
+    {
+      "id": 150,
+      "image_id": 161,
+      "category_id": 1,
+      "bbox": [
+        281.07,
+        55.77,
+        778.87,
+        1213.38
+      ],
+      "area": 945065.28,
+      "iscrowd": 0,
+      "score": 0.8465
+    },
+    {
+      "id": 151,
+      "image_id": 162,
+      "category_id": 1,
+      "bbox": [
+        88.25,
+        277.48,
+        997.98,
+        516.47
+      ],
+      "area": 515426.73,
+      "iscrowd": 0,
+      "score": 0.7731
+    },
+    {
+      "id": 152,
+      "image_id": 163,
+      "category_id": 1,
+      "bbox": [
+        3.74,
+        64.14,
+        300.86,
+        486.45
+      ],
+      "area": 146353.35,
+      "iscrowd": 0,
+      "score": 0.624
+    },
+    {
+      "id": 153,
+      "image_id": 164,
+      "category_id": 1,
+      "bbox": [
+        748.38,
+        425.6,
+        171.12,
+        422.28
+      ],
+      "area": 72260.55,
+      "iscrowd": 0,
+      "score": 0.5773
+    },
+    {
+      "id": 154,
+      "image_id": 165,
+      "category_id": 1,
+      "bbox": [
+        1091.85,
+        340.4,
+        106.73,
+        308.55
+      ],
+      "area": 32931.54,
+      "iscrowd": 0,
+      "score": 0.6238
+    }
+  ]
+}
