@@ -1,97 +1,112 @@
 {
   "total_images": 165,
-  "total_annotations": 154,
-  "annotation_coverage_pct": 93.33,
-  "mean_confidence": 0.5791,
-  "min_confidence": 0.294,
-  "mean_area_pct": 33.17,
-  "low_confidence_count": 7,
+  "total_annotations": 155,
+  "annotation_coverage_pct": 93.94,
+  "mean_confidence": 0.568,
+  "min_confidence": 0.281,
+  "mean_area_pct": 30.34,
+  "low_confidence_count": 6,
   "aspect_outlier_count": 1,
-  "tiny_box_count_under_1pct": 8,
+  "tiny_box_count_under_1pct": 12,
   "low_confidence_samples": [
     {
-      "image_id": 19,
-      "file_name": "exercise_0019.jpg",
-      "score": 0.294
+      "image_id": 4,
+      "file_name": "exercise_0004.jpg",
+      "score": 0.2855
     },
     {
-      "image_id": 68,
-      "file_name": "exercise_0068.jpg",
-      "score": 0.3466
+      "image_id": 34,
+      "file_name": "exercise_0034.jpg",
+      "score": 0.3025
     },
     {
-      "image_id": 74,
-      "file_name": "exercise_0074.jpg",
-      "score": 0.3227
+      "image_id": 36,
+      "file_name": "exercise_0036.jpg",
+      "score": 0.3241
     },
     {
-      "image_id": 127,
-      "file_name": "exercise_0127.jpg",
-      "score": 0.3437
+      "image_id": 45,
+      "file_name": "exercise_0045.jpg",
+      "score": 0.3459
     },
     {
-      "image_id": 143,
-      "file_name": "exercise_0143.jpg",
-      "score": 0.317
+      "image_id": 73,
+      "file_name": "exercise_0073.jpg",
+      "score": 0.281
     },
     {
-      "image_id": 146,
-      "file_name": "exercise_0146.jpg",
-      "score": 0.3052
-    },
-    {
-      "image_id": 148,
-      "file_name": "exercise_0148.jpg",
-      "score": 0.3477
+      "image_id": 154,
+      "file_name": "exercise_0154.jpg",
+      "score": 0.3035
     }
   ],
   "aspect_outliers": [
     {
-      "image_id": 19,
-      "file_name": "exercise_0019.jpg",
-      "aspect_h_over_w": 0.1
+      "image_id": 4,
+      "file_name": "exercise_0004.jpg",
+      "aspect_h_over_w": 0.19
     }
   ],
   "tiny_boxes": [
     {
-      "image_id": 16,
-      "file_name": "exercise_0016.jpg",
-      "area_pct": 0.835
+      "image_id": 34,
+      "file_name": "exercise_0034.jpg",
+      "area_pct": 0.097
     },
     {
-      "image_id": 127,
-      "file_name": "exercise_0127.jpg",
-      "area_pct": 0.528
+      "image_id": 41,
+      "file_name": "exercise_0041.jpg",
+      "area_pct": 0.79
     },
     {
-      "image_id": 128,
-      "file_name": "exercise_0128.jpg",
-      "area_pct": 0.816
+      "image_id": 42,
+      "file_name": "exercise_0042.jpg",
+      "area_pct": 0.696
     },
     {
-      "image_id": 132,
-      "file_name": "exercise_0132.jpg",
-      "area_pct": 0.915
+      "image_id": 44,
+      "file_name": "exercise_0044.jpg",
+      "area_pct": 0.714
     },
     {
-      "image_id": 134,
-      "file_name": "exercise_0134.jpg",
-      "area_pct": 0.654
+      "image_id": 51,
+      "file_name": "exercise_0051.jpg",
+      "area_pct": 0.105
     },
     {
-      "image_id": 143,
-      "file_name": "exercise_0143.jpg",
-      "area_pct": 0.218
+      "image_id": 54,
+      "file_name": "exercise_0054.jpg",
+      "area_pct": 0.143
     },
     {
-      "image_id": 146,
-      "file_name": "exercise_0146.jpg",
-      "area_pct": 0.1
+      "image_id": 55,
+      "file_name": "exercise_0055.jpg",
+      "area_pct": 0.198
     },
     {
-      "image_id": 157,
-      "file_name": "exercise_0157.jpg",
-      "area_pct": 0.351
+      "image_id": 73,
+      "file_name": "exercise_0073.jpg",
+      "area_pct": 0.371
+    },
+    {
+      "image_id": 85,
+      "file_name": "exercise_0085.jpg",
+      "area_pct": 0.253
+    },
+    {
+      "image_id": 86,
+      "file_name": "exercise_0086.jpg",
+      "area_pct": 0.489
+    },
+    {
+      "image_id": 136,
+      "file_name": "exercise_0136.jpg",
+      "area_pct": 0.746
+    },
+    {
+      "image_id": 164,
+      "file_name": "exercise_0164.jpg",
+      "area_pct": 0.51
     }
   ]
 }

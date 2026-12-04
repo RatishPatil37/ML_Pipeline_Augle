@@ -1,14 +1,16 @@
-"""Playwright scraper and Grounding DINO zero-shot COCO annotation pipeline."""
+"""Playwright exercise scraper, Wikimedia license provenance collector, and Grounding DINO COCO annotator."""
 
 import argparse
 import concurrent.futures
 import hashlib
+import html
+import ipaddress
 import json
 import os
 import re
 from pathlib import Path
 from typing import Any
-from urllib.parse import quote
+from urllib.parse import unquote, urlparse
 
 os.environ.setdefault("HF_HUB_DISABLE_XET", "1")
 
@@ -21,141 +23,300 @@ from playwright.sync_api import sync_playwright
 from tqdm import tqdm
 from transformers import AutoModelForZeroShotObjectDetection, AutoProcessor
 
-DEFAULT_CATEGORIES = [
-    "Yoga",
-    "Weight_training",
-    "Running",
-    "Calisthenics",
-    "Stretching",
-    "Push-ups",
-    "Squats",
-    "Pilates",
-    "Aerobics",
-    "Physical_exercise",
-    "Gymnastics",
-    "Kettlebells",
-    "CrossFit",
-    "Plank_(exercise)",
-    "Pull-ups",
-    "Jogging",
-    "Fitness_training",
-    "Barbell_training",
+# Decompression bomb guard (~36 MP cap)
+Image.MAX_IMAGE_PIXELS = 36_000_000
+
+CATEGORY_SOURCES = [
+    ("Weight_training", "Category:Weight_training"),
+    ("Stretching", "Category:Stretching"),
+    ("Calisthenics", "Category:Calisthenics"),
+    ("Pilates", "Category:Pilates"),
+    ("Gymnastics", "Category:Gymnastics"),
+    ("CrossFit", "Category:CrossFit"),
+    ("Push-ups", "Category:Push-ups"),
+    ("Kettlebells", "Category:Kettlebells"),
+    ("Aerobics", "Category:Aerobics"),
+    ("Physical_exercise", "Category:Physical_exercise"),
+]
+
+MEDIASEARCH_QUERIES = [
+    ("Yoga", "yoga pose exercise person"),
+    ("Running", "marathon runner jogging park"),
 ]
 
 ALLOWED_EXTS = {".jpg", ".jpeg", ".png", ".webp"}
-HEADERS = {"User-Agent": "AugleAI-ExerciseDatasetBot/1.0 (Educational ML Assignment)"}
+ALLOWED_MEDIA_HOSTS = {"upload.wikimedia.org", "commons.wikimedia.org", "thumb.wikimedia.org"}
+NOISE_KEYWORDS = ("icon", "logo", "poster", "diagram", "chart", "map", "flag", "appicon", "banner", "emblem", "pad")
+PERMITTED_LICENSE_PREFIXES = ("cc ", "cc-", "cc0", "public domain", "pd", "gfdl", "gpl", "bsd", "mit", "attribution")
+MAX_DOWNLOAD_BYTES = 15 * 1024 * 1024
+MAX_IMAGE_EDGE = 8000
+HEADERS = {"User-Agent": "AugleAI-ExerciseDatasetBot/2.0 (Educational ML Pipeline)"}
 
 
 def sha256_bytes(data: bytes) -> str:
-    """Return hex SHA-256 digest for deduplication."""
+    """Return hex SHA-256 digest for content deduplication."""
     return hashlib.sha256(data).hexdigest()
 
 
-def thumb_to_highres(src: str, width_px: int = 1280) -> str:
-    """Convert Wikimedia thumbnail URL to a 1280px high-resolution URL."""
-    if src.startswith("//"):
-        src = "https:" + src
-    if "/thumb/" in src:
-        return re.sub(r"/\d+px-([^/]+)$", rf"/{width_px}px-\1", src)
-    return src
+def strip_html(raw: str) -> str:
+    """Remove HTML tags and normalize whitespace for clean attribution text."""
+    text = html.unescape(re.sub(r"<[^>]+>", " ", raw or ""))
+    return re.sub(r"\s+", " ", text).strip()[:200]
+
+
+def is_allowed_media_url(url: str) -> bool:
+    """Validate URL against strict HTTPS and Wikimedia domain allowlist (anti-SSRF)."""
+    try:
+        parsed = urlparse(url.strip())
+    except Exception:
+        return False
+    if parsed.scheme != "https" or not parsed.hostname:
+        return False
+    if parsed.username or parsed.password:
+        return False
+    host = parsed.hostname.lower()
+    try:
+        ipaddress.ip_address(host)
+        return False  # Reject raw IP literals
+    except ValueError:
+        pass
+    return host in ALLOWED_MEDIA_HOSTS or host.endswith(".wikimedia.org")
+
+
+def resolve_safe_image_path(image_dir: Path, file_name: str) -> Path:
+    """Resolve image filename strictly inside image_dir, blocking path traversal."""
+    if not file_name or "/" in file_name or "\\" in file_name or ":" in file_name or ".." in file_name:
+        raise ValueError(f"Unsafe image file_name rejected: {file_name!r}")
+    base = image_dir.resolve()
+    candidate = (base / file_name).resolve()
+    if not candidate.is_relative_to(base):
+        raise ValueError(f"Path traversal detected for file_name: {file_name!r}")
+    return candidate
+
+
+def is_permitted_license(license_name: str) -> bool:
+    """Check whether Wikimedia Commons license string indicates an open/permitted license."""
+    norm = (license_name or "").strip().lower()
+    if not norm:
+        return False
+    return any(norm.startswith(prefix) for prefix in PERMITTED_LICENSE_PREFIXES)
+
+
+def fetch_wikimedia_metadata(file_titles: list[str]) -> dict[str, dict[str, Any]]:
+    """Batch-fetch original URLs, 1280px URLs, dimensions, and license metadata from Wikimedia API."""
+    meta_by_title: dict[str, dict[str, Any]] = {}
+    batch_size = 40
+    for i in range(0, len(file_titles), batch_size):
+        chunk = file_titles[i : i + batch_size]
+        params = {
+            "action": "query",
+            "titles": "|".join(f"File:{t}" for t in chunk),
+            "prop": "imageinfo",
+            "iiprop": "url|size|mime|extmetadata",
+            "iiurlwidth": 1280,
+            "format": "json",
+        }
+        try:
+            resp = requests.get("https://commons.wikimedia.org/w/api.php", params=params, headers=HEADERS, timeout=15)
+            resp.raise_for_status()
+            pages = resp.json().get("query", {}).get("pages", {})
+        except Exception as exc:
+            print(f"[scrape] Warning: Wikimedia metadata query failed: {exc}", flush=True)
+            continue
+
+        for page in pages.values():
+            title = str(page.get("title", ""))
+            clean_title = title[5:] if title.startswith("File:") else title
+            info_list = page.get("imageinfo") or []
+            if not info_list:
+                continue
+            ii = info_list[0]
+            ext = ii.get("extmetadata") or {}
+            lic_name = strip_html(ext.get("LicenseShortName", {}).get("value", ""))
+            lic_url = strip_html(ext.get("LicenseUrl", {}).get("value", ""))
+            artist = strip_html(ext.get("Artist", {}).get("value", "")) or "Wikimedia Commons contributor"
+            dl_url = str(ii.get("thumburl") or ii.get("url") or "")
+            orig_url = str(ii.get("url") or "")
+            file_page_url = str(ii.get("descriptionurl") or f"https://commons.wikimedia.org/wiki/File:{clean_title}")
+            meta_by_title[clean_title.replace(" ", "_")] = {
+                "download_url": dl_url,
+                "original_url": orig_url,
+                "file_page_url": file_page_url,
+                "orig_width": int(ii.get("width", 0)),
+                "orig_height": int(ii.get("height", 0)),
+                "mime": str(ii.get("mime", "")),
+                "license_name": lic_name,
+                "license_url": lic_url,
+                "attribution": artist,
+            }
+    return meta_by_title
+
+
+def download_image_bounded(url: str, max_bytes: int = MAX_DOWNLOAD_BYTES) -> bytes | None:
+    """Download image bytes safely with URL allowlist and streaming byte cap."""
+    if not is_allowed_media_url(url):
+        return None
+    try:
+        with requests.get(url, headers=HEADERS, timeout=12, stream=True, allow_redirects=True) as resp:
+            if resp.status_code != 200 or not is_allowed_media_url(resp.url):
+                return None
+            ctype = resp.headers.get("Content-Type", "").lower()
+            if ctype and not ctype.startswith("image/"):
+                return None
+            declared = resp.headers.get("Content-Length")
+            if declared and int(declared) > max_bytes:
+                return None
+            chunks: list[bytes] = []
+            total = 0
+            for block in resp.iter_content(chunk_size=65536):
+                if not block:
+                    continue
+                total += len(block)
+                if total > max_bytes:
+                    return None
+                chunks.append(block)
+            data = b"".join(chunks)
+            return data if len(data) >= 15_000 else None
+    except Exception:
+        return None
 
 
 def scrape_wikimedia_images(
     out_dir: Path,
-    target_count: int = 165,
+    target_count: int = 175,
     min_edge: int = 800,
-    categories: list[str] | None = None,
+    per_query_cap: int = 28,
     force_scrape: bool = False,
 ) -> list[dict[str, Any]]:
-    """Use Playwright to scrape high-resolution exercise image URLs and download them."""
+    """Use Playwright to discover balanced Wikimedia exercise images with full license provenance."""
     out_dir.mkdir(parents=True, exist_ok=True)
-    cats = categories or DEFAULT_CATEGORIES
-    seen_hashes: set[str] = set()
-    manifest: list[dict[str, Any]] = []
-
-    prior_manifest: dict[str, dict[str, Any]] = {}
     manifest_file = out_dir.parent / "manifest.json"
-    if manifest_file.exists():
+    staging_dir = out_dir.parent / ".staging_images"
+
+    if not force_scrape and manifest_file.exists():
         try:
-            for m in json.loads(manifest_file.read_text(encoding="utf-8")):
-                prior_manifest[m["file_name"]] = m
+            existing = json.loads(manifest_file.read_text(encoding="utf-8"))
+            valid = [
+                m for m in existing
+                if not str(m.get("source_url", "")).startswith("local://")
+                and m.get("license_name")
+                and (out_dir / m["file_name"]).exists()
+            ]
+            if len(valid) >= target_count:
+                print(f"[scrape] Found {len(valid)} provenance-verified cached images; skipping scrape.", flush=True)
+                return valid[:target_count]
         except Exception:
             pass
 
-    if not force_scrape:
-        for existing in sorted(out_dir.glob("*")):
-            if existing.suffix.lower() in ALLOWED_EXTS:
-                raw = existing.read_bytes()
-                h = sha256_bytes(raw)
-                img = cv2.imdecode(np.frombuffer(raw, np.uint8), cv2.IMREAD_COLOR)
-                if img is not None and max(img.shape[:2]) >= min_edge and h not in seen_hashes:
-                    seen_hashes.add(h)
-                    prev = prior_manifest.get(existing.name, {})
-                    manifest.append(
-                        {
-                            "file_name": existing.name,
-                            "width": int(img.shape[1]),
-                            "height": int(img.shape[0]),
-                            "sha256": h,
-                            "source_url": prev.get("source_url", f"local://{existing.name}"),
-                            "category": prev.get("category", "cached"),
-                        }
-                    )
+    if staging_dir.exists():
+        for old in staging_dir.glob("*"):
+            if old.is_file():
+                old.unlink()
+    staging_dir.mkdir(parents=True, exist_ok=True)
 
-    if len(manifest) >= target_count:
-        print(f"[scrape] Found {len(manifest)} cached high-res images; skipping scrape.", flush=True)
-        return manifest[:target_count]
+    print(
+        f"[scrape] Launching Playwright across {len(CATEGORY_SOURCES) + len(MEDIASEARCH_QUERIES)} exercise sources "
+        f"(target={target_count}, per_category_cap={per_query_cap}, min_edge={min_edge}px)...",
+        flush=True,
+    )
+    discovered: list[tuple[str, str]] = []
+    seen_titles: set[str] = set()
 
-    print(f"[scrape] Launching Playwright to collect candidate URLs (target={target_count}, min_edge={min_edge}px)...", flush=True)
-    candidates: list[tuple[str, str]] = []
-    seen_urls: set[str] = set()
+    def _collect_hrefs(hrefs: list[str], cat_label: str) -> int:
+        added = 0
+        for href in hrefs:
+            match = re.search(r"/wiki/File:([^?#]+)", href)
+            if not match:
+                continue
+            raw_title = unquote(match.group(1)).replace(" ", "_")
+            ext = Path(raw_title).suffix.lower()
+            lower_title = raw_title.lower()
+            if ext not in ALLOWED_EXTS or any(k in lower_title for k in NOISE_KEYWORDS):
+                continue
+            if raw_title in seen_titles:
+                continue
+            seen_titles.add(raw_title)
+            discovered.append((raw_title, cat_label))
+            added += 1
+            if added >= per_query_cap * 2:
+                break
+        return added
 
     with sync_playwright() as p:
         browser = p.chromium.launch(headless=True)
         context = browser.new_context(user_agent=HEADERS["User-Agent"])
         page = context.new_page()
 
-        for cat in cats:
-            if len(candidates) >= target_count * 2:
-                break
-            cat_url = f"https://commons.wikimedia.org/wiki/Category:{cat}"
+        for cat_label, wiki_cat in CATEGORY_SOURCES:
+            cat_url = f"https://commons.wikimedia.org/wiki/{wiki_cat}"
             try:
-                page.goto(cat_url, wait_until="domcontentloaded", timeout=20000)
-                srcs = page.eval_on_selector_all(
-                    "#mw-category-media .gallerybox img",
-                    "els => els.map(e => e.getAttribute('src')).filter(Boolean)",
+                page.goto(cat_url, wait_until="domcontentloaded", timeout=25000)
+                hrefs = page.eval_on_selector_all(
+                    "#mw-category-media a[href*='/wiki/File:']",
+                    "els => els.map(e => e.getAttribute('href')).filter(Boolean)",
                 )
-                for src in srcs:
-                    hr_url = thumb_to_highres(src, width_px=1280)
-                    ext = Path(hr_url.split("?")[0]).suffix.lower()
-                    if ext in ALLOWED_EXTS and hr_url not in seen_urls:
-                        seen_urls.add(hr_url)
-                        candidates.append((hr_url, cat))
+                added = _collect_hrefs(hrefs, cat_label)
+                print(f"[scrape] {cat_label}: discovered {added} candidate files", flush=True)
             except Exception as exc:
-                print(f"[scrape] Warning on {cat}: {exc}", flush=True)
-                continue
+                print(f"[scrape] Warning on {cat_label}: {exc}", flush=True)
+
+        for cat_label, query in MEDIASEARCH_QUERIES:
+            search_url = (
+                "https://commons.wikimedia.org/w/index.php"
+                f"?title=Special:MediaSearch&type=image&search={query.replace(' ', '+')}"
+            )
+            try:
+                page.goto(search_url, wait_until="domcontentloaded", timeout=25000)
+                page.wait_for_timeout(1800)
+                hrefs = page.eval_on_selector_all(
+                    "a.sdms-image-result, a[href*='/wiki/File:']",
+                    "els => els.map(e => e.getAttribute('href')).filter(Boolean)",
+                )
+                added = _collect_hrefs(hrefs, cat_label)
+                print(f"[scrape] {cat_label}: discovered {added} candidate files", flush=True)
+            except Exception as exc:
+                print(f"[scrape] Warning on {cat_label}: {exc}", flush=True)
 
         browser.close()
 
-    print(f"[scrape] Playwright collected {len(candidates)} candidate URLs. Downloading...", flush=True)
+    print(f"[scrape] Fetching license & attribution metadata for {len(discovered)} candidates...", flush=True)
+    meta_map = fetch_wikimedia_metadata([t for t, _ in discovered])
 
-    def fetch_one(item: tuple[str, str]) -> tuple[bytes, str, str] | None:
-        url, cat = item
-        try:
-            resp = requests.get(url, headers=HEADERS, timeout=10)
-            if resp.status_code == 200 and len(resp.content) >= 15_000:
-                return resp.content, url, cat
-        except Exception:
-            return None
-        return None
+    download_queue: list[tuple[str, str, dict[str, Any]]] = []
+    for title, cat_label in discovered:
+        meta = meta_map.get(title) or meta_map.get(title.replace("_", " "))
+        if not meta:
+            continue
+        if not is_permitted_license(meta["license_name"]):
+            continue
+        if max(meta["orig_width"], meta["orig_height"]) < min_edge:
+            continue
+        if not is_allowed_media_url(meta["download_url"]):
+            continue
+        download_queue.append((title, cat_label, meta))
+
+    print(f"[scrape] Downloading {len(download_queue)} license-verified candidates...", flush=True)
+
+    def _worker(entry: tuple[str, str, dict[str, Any]]) -> tuple[bytes, str, str, dict[str, Any]] | None:
+        title, cat_label, meta = entry
+        data = download_image_bounded(meta["download_url"])
+        if data is None and meta["original_url"] != meta["download_url"]:
+            data = download_image_bounded(meta["original_url"])
+        return (data, title, cat_label, meta) if data is not None else None
+
+    seen_hashes: set[str] = set()
+    cat_counts: dict[str, int] = {}
+    manifest: list[dict[str, Any]] = []
 
     with concurrent.futures.ThreadPoolExecutor(max_workers=8) as pool:
-        for res in pool.map(fetch_one, candidates):
+        for result in pool.map(_worker, download_queue):
             if len(manifest) >= target_count:
                 break
-            if res is None:
+            if result is None:
                 continue
-            data, url, cat = res
+            data, _title, cat_label, meta = result
+            if cat_counts.get(cat_label, 0) >= per_query_cap:
+                continue
             digest = sha256_bytes(data)
             if digest in seen_hashes:
                 continue
@@ -163,27 +324,52 @@ def scrape_wikimedia_images(
             if img is None:
                 continue
             h, w = img.shape[:2]
-            if max(h, w) < min_edge:
+            if max(h, w) < min_edge or max(h, w) > MAX_IMAGE_EDGE or (w * h) > 36_000_000:
                 continue
 
             idx = len(manifest) + 1
             safe_name = f"exercise_{idx:04d}.jpg"
-            cv2.imwrite(str(out_dir / safe_name), img, [int(cv2.IMWRITE_JPEG_QUALITY), 95])
+            save_path = resolve_safe_image_path(staging_dir, safe_name)
+            cv2.imwrite(str(save_path), img, [int(cv2.IMWRITE_JPEG_QUALITY), 95])
             seen_hashes.add(digest)
+            cat_counts[cat_label] = cat_counts.get(cat_label, 0) + 1
             manifest.append(
                 {
                     "file_name": safe_name,
                     "width": int(w),
                     "height": int(h),
                     "sha256": digest,
-                    "source_url": url,
-                    "category": cat,
+                    "source_url": meta["original_url"] or meta["download_url"],
+                    "download_url": meta["download_url"],
+                    "file_page_url": meta["file_page_url"],
+                    "license_name": meta["license_name"],
+                    "license_url": meta["license_url"],
+                    "attribution": meta["attribution"],
+                    "category": cat_label,
                 }
             )
             if len(manifest) % 25 == 0:
-                print(f"[scrape] Saved {len(manifest)}/{target_count} images...", flush=True)
+                print(f"[scrape] Saved {len(manifest)}/{target_count} verified images...", flush=True)
 
-    print(f"[scrape] Finished with {len(manifest)} unique high-res images.", flush=True)
+    if not manifest:
+        raise RuntimeError(
+            "Playwright scrape collected 0 images (check internet/DNS connectivity). "
+            "Existing data/images was preserved safely."
+        )
+
+    if force_scrape:
+        for old in out_dir.glob("*"):
+            if old.is_file():
+                old.unlink()
+    for staged in staging_dir.glob("*"):
+        if staged.is_file():
+            staged.replace(resolve_safe_image_path(out_dir, staged.name))
+    try:
+        staging_dir.rmdir()
+    except OSError:
+        pass
+
+    print(f"[scrape] Finished with {len(manifest)} unique high-res images. Counts={cat_counts}", flush=True)
     return manifest
 
 
@@ -194,9 +380,7 @@ def collect_extra_images(
     if not extra_dir.exists() or max_extra <= 0:
         return manifest
     seen_hashes = {m["sha256"] for m in manifest}
-    candidates = [
-        p for p in extra_dir.rglob("*") if p.is_file() and p.suffix.lower() in ALLOWED_EXTS
-    ]
+    candidates = [p for p in extra_dir.rglob("*") if p.is_file() and p.suffix.lower() in ALLOWED_EXTS]
     if not candidates:
         return manifest
 
@@ -206,6 +390,8 @@ def collect_extra_images(
         if added >= max_extra:
             break
         raw = path.read_bytes()
+        if len(raw) > MAX_DOWNLOAD_BYTES:
+            continue
         digest = sha256_bytes(raw)
         if digest in seen_hashes:
             continue
@@ -213,11 +399,12 @@ def collect_extra_images(
         if img is None:
             continue
         h, w = img.shape[:2]
-        if max(h, w) < min_edge:
+        if max(h, w) < min_edge or max(h, w) > MAX_IMAGE_EDGE:
             continue
         idx = len(manifest) + 1
-        safe_name = f"kaggle_{idx:04d}{path.suffix.lower()}"
-        (out_dir / safe_name).write_bytes(raw)
+        safe_name = f"kaggle_{idx:04d}.jpg"
+        save_path = resolve_safe_image_path(out_dir, safe_name)
+        cv2.imwrite(str(save_path), img, [int(cv2.IMWRITE_JPEG_QUALITY), 95])
         seen_hashes.add(digest)
         manifest.append(
             {
@@ -225,7 +412,11 @@ def collect_extra_images(
                 "width": int(w),
                 "height": int(h),
                 "sha256": digest,
-                "source_url": f"kaggle://{path.name}",
+                "source_url": f"https://www.kaggle.com/datasets/minhhong552/vhm-fitness-motion-60k-synthetic-rgb-and-pose#{path.name}",
+                "file_page_url": "https://www.kaggle.com/datasets/minhhong552/vhm-fitness-motion-60k-synthetic-rgb-and-pose",
+                "license_name": "Dataset License (Kaggle VHM)",
+                "license_url": "https://www.kaggle.com/datasets/minhhong552/vhm-fitness-motion-60k-synthetic-rgb-and-pose",
+                "attribution": "VHM Fitness Motion 60k Dataset",
                 "category": "vhm_fitness_kaggle",
             }
         )
@@ -239,11 +430,11 @@ def annotate_with_grounding_dino(
     image_dir: Path,
     model_id: str = "IDEA-Research/grounding-dino-tiny",
     prompt: str = "a person.",
-    box_threshold: float = 0.25,
-    text_threshold: float = 0.22,
+    box_threshold: float = 0.28,
+    text_threshold: float = 0.24,
     batch_size: int = 4,
 ) -> tuple[dict[str, Any], list[dict[str, Any]]]:
-    """Run batched zero-shot Grounding DINO detection and build COCO JSON."""
+    """Run batched zero-shot Grounding DINO detection and build COCO JSON with license table."""
     local_dir = Path("models/grounding-dino-tiny")
     source_id = str(local_dir) if (local_dir / "model.safetensors").exists() else model_id
     device = "cuda" if torch.cuda.is_available() else "cpu"
@@ -252,12 +443,23 @@ def annotate_with_grounding_dino(
     model = AutoModelForZeroShotObjectDetection.from_pretrained(source_id).to(device)
     model.eval()
 
+    license_table: list[dict[str, Any]] = []
+    license_id_map: dict[tuple[str, str], int] = {}
+
+    def get_license_id(name: str, url: str) -> int:
+        key = (name or "Unknown", url or "")
+        if key not in license_id_map:
+            lid = len(license_table) + 1
+            license_id_map[key] = lid
+            license_table.append({"id": lid, "name": key[0], "url": key[1]})
+        return license_id_map[key]
+
     coco: dict[str, Any] = {
         "info": {
             "description": "Exercising Person Detection Dataset (Playwright + Grounding DINO)",
-            "version": "1.0",
+            "version": "2.0",
         },
-        "licenses": [{"id": 1, "name": "Wikimedia Commons / Dataset License", "url": ""}],
+        "licenses": license_table,
         "categories": [{"id": 1, "name": "person", "supercategory": "human"}],
         "images": [],
         "annotations": [],
@@ -274,19 +476,23 @@ def annotate_with_grounding_dino(
 
         for offset, item in enumerate(batch):
             img_id = start + offset + 1
-            img_path = image_dir / item["file_name"]
+            img_path = resolve_safe_image_path(image_dir, item["file_name"])
             pil_img = Image.open(img_path).convert("RGB")
             w, h = pil_img.size
             pil_imgs.append(pil_img)
             sizes.append((h, w))
             img_ids.append(img_id)
+            lid = get_license_id(item.get("license_name", ""), item.get("license_url", ""))
             coco["images"].append(
                 {
                     "id": img_id,
                     "file_name": item["file_name"],
                     "width": w,
                     "height": h,
+                    "license": lid,
                     "source_url": item["source_url"],
+                    "file_page_url": item.get("file_page_url", ""),
+                    "attribution": item.get("attribution", ""),
                     "category_tag": item["category"],
                 }
             )
@@ -294,7 +500,7 @@ def annotate_with_grounding_dino(
         inputs = processor(
             images=pil_imgs,
             text=[prompt] * len(pil_imgs),
-            size={"shortest_edge": 320, "longest_edge": 400},
+            size={"shortest_edge": 384, "longest_edge": 512},
             padding=True,
             return_tensors="pt",
         ).to(device)
@@ -350,7 +556,7 @@ def annotate_with_grounding_dino(
 
 
 def validate_coco_json(coco: dict[str, Any], image_dir: Path) -> None:
-    """Strictly validate COCO JSON schema, referential integrity, and bbox bounds."""
+    """Strictly validate COCO JSON schema, safe image paths, referential integrity, and bbox bounds."""
     for key in ("images", "annotations", "categories"):
         if key not in coco or not isinstance(coco[key], list):
             raise ValueError(f"Missing or invalid COCO key: {key}")
@@ -363,7 +569,8 @@ def validate_coco_json(coco: dict[str, Any], image_dir: Path) -> None:
     for im in coco["images"]:
         if im["id"] in img_map:
             raise ValueError(f"Duplicate image ID: {im['id']}")
-        if not (image_dir / im["file_name"]).exists():
+        safe_path = resolve_safe_image_path(image_dir, im["file_name"])
+        if not safe_path.exists():
             raise FileNotFoundError(f"Missing image file: {im['file_name']}")
         if im["width"] <= 0 or im["height"] <= 0:
             raise ValueError(f"Invalid image dimensions for ID {im['id']}")
@@ -385,7 +592,7 @@ def validate_coco_json(coco: dict[str, Any], image_dir: Path) -> None:
         if ann.get("iscrowd") != 0:
             raise ValueError(f"Expected iscrowd=0 for annotation {ann['id']}")
         if abs(ann["area"] - w * h) > 0.1:
-            raise ValueError(f"Area mismatch for annotation {ann['id']}: {ann['area']} vs {w*h}")
+            raise ValueError(f"Area mismatch for annotation {ann['id']}: {ann['area']} vs {w * h}")
 
     print(
         f"[validate] COCO JSON valid: {len(coco['images'])} images, "
@@ -394,19 +601,34 @@ def validate_coco_json(coco: dict[str, Any], image_dir: Path) -> None:
     )
 
 
+def _save_grid(tiles: list[np.ndarray], out_path: Path) -> None:
+    """Arrange up to 9 image tiles into a 3x3 montage."""
+    if not tiles:
+        return
+    padded = list(tiles[:9])
+    while len(padded) < 9:
+        padded.append(np.zeros((240, 320, 3), dtype=np.uint8))
+    rows = [np.hstack(padded[i : i + 3]) for i in range(0, 9, 3)]
+    out_path.parent.mkdir(parents=True, exist_ok=True)
+    cv2.imwrite(str(out_path), np.vstack(rows))
+
+
 def verify_annotations(
     coco: dict[str, Any],
     image_dir: Path,
     grid_path: Path = Path("runs/annotation_verification_grid.jpg"),
+    flagged_grid_path: Path = Path("runs/flagged_review_grid.jpg"),
     report_path: Path = Path("data/verification_report.json"),
 ) -> dict[str, Any]:
-    """Run statistical sanity checks and save a 3x3 visual verification montage."""
+    """Run statistical sanity checks and save clean + flagged 3x3 visual verification montages."""
     img_map = {im["id"]: im for im in coco["images"]}
+    ann_by_img = {ann["image_id"]: ann for ann in coco["annotations"]}
     scores: list[float] = []
     area_pcts: list[float] = []
     low_conf: list[dict[str, Any]] = []
     aspect_outliers: list[dict[str, Any]] = []
     tiny_boxes: list[dict[str, Any]] = []
+    flagged_tiles: list[np.ndarray] = []
 
     for ann in coco["annotations"]:
         im = img_map[ann["image_id"]]
@@ -416,12 +638,32 @@ def verify_annotations(
         score = float(ann.get("score", 1.0))
         scores.append(score)
         area_pcts.append(area_pct)
+        reasons = []
         if score < 0.35:
             low_conf.append({"image_id": im["id"], "file_name": im["file_name"], "score": score})
+            reasons.append(f"conf={score:.2f}")
         if aspect < 0.2 or aspect > 6.0:
             aspect_outliers.append({"image_id": im["id"], "file_name": im["file_name"], "aspect_h_over_w": round(aspect, 2)})
+            reasons.append(f"ar={aspect:.2f}")
         if area_pct < 1.0:
             tiny_boxes.append({"image_id": im["id"], "file_name": im["file_name"], "area_pct": round(area_pct, 3)})
+            reasons.append(f"area={area_pct:.2f}%")
+
+        if reasons and len(flagged_tiles) < 9:
+            img = cv2.imread(str(resolve_safe_image_path(image_dir, im["file_name"])))
+            if img is not None:
+                cv2.rectangle(img, (int(x), int(y)), (int(x + w), int(y + h)), (0, 165, 255), 3)
+                tile = cv2.resize(img, (320, 240))
+                cv2.putText(tile, f"id={im['id']} {','.join(reasons)}", (8, 22), cv2.FONT_HERSHEY_SIMPLEX, 0.5, (0, 165, 255), 2)
+                flagged_tiles.append(tile)
+
+    for im in coco["images"]:
+        if im["id"] not in ann_by_img and len(flagged_tiles) < 9:
+            img = cv2.imread(str(resolve_safe_image_path(image_dir, im["file_name"])))
+            if img is not None:
+                tile = cv2.resize(img, (320, 240))
+                cv2.putText(tile, f"id={im['id']} NO_BOX", (8, 22), cv2.FONT_HERSHEY_SIMPLEX, 0.55, (0, 0, 255), 2)
+                flagged_tiles.append(tile)
 
     report = {
         "total_images": len(coco["images"]),
@@ -433,51 +675,53 @@ def verify_annotations(
         "low_confidence_count": len(low_conf),
         "aspect_outlier_count": len(aspect_outliers),
         "tiny_box_count_under_1pct": len(tiny_boxes),
-        "low_confidence_samples": low_conf[:10],
-        "aspect_outliers": aspect_outliers[:10],
-        "tiny_boxes": tiny_boxes[:10],
+        "low_confidence_samples": low_conf[:15],
+        "aspect_outliers": aspect_outliers[:15],
+        "tiny_boxes": tiny_boxes[:15],
     }
     report_path.parent.mkdir(parents=True, exist_ok=True)
     report_path.write_text(json.dumps(report, indent=2), encoding="utf-8")
 
-    # Build a 3x3 visual verification montage so labels can be visually verified
     anns = coco["annotations"]
     if anns:
         step = max(1, len(anns) // 9)
-        sample_anns = anns[::step][:9]
-        tiles = []
-        for ann in sample_anns:
+        tiles: list[np.ndarray] = []
+        for ann in anns[::step][:9]:
             im = img_map[ann["image_id"]]
-            img = cv2.imread(str(image_dir / im["file_name"]))
+            img = cv2.imread(str(resolve_safe_image_path(image_dir, im["file_name"])))
             if img is None:
                 continue
             x, y, w, h = [int(round(v)) for v in ann["bbox"]]
             cv2.rectangle(img, (x, y), (x + w, y + h), (0, 255, 0), 3)
-            label = f"id={im['id']} s={ann.get('score', 0):.2f}"
-            cv2.putText(img, label, (max(5, x), max(25, y - 8)), cv2.FONT_HERSHEY_SIMPLEX, 0.8, (0, 255, 0), 2)
-            tiles.append(cv2.resize(img, (320, 240)))
-        while 0 < len(tiles) < 9:
-            tiles.append(np.zeros((240, 320, 3), dtype=np.uint8))
-        if len(tiles) == 9:
-            rows = [np.hstack(tiles[i : i + 3]) for i in range(0, 9, 3)]
-            grid_path.parent.mkdir(parents=True, exist_ok=True)
-            cv2.imwrite(str(grid_path), np.vstack(rows))
-            print(f"[verify] Saved 3x3 visual verification montage to {grid_path}", flush=True)
+            tile = cv2.resize(img, (320, 240))
+            cv2.putText(tile, f"id={im['id']} s={ann.get('score', 0):.2f}", (8, 22), cv2.FONT_HERSHEY_SIMPLEX, 0.55, (0, 255, 0), 2)
+            tiles.append(tile)
+        _save_grid(tiles, grid_path)
+        print(f"[verify] Saved 3x3 visual verification montage to {grid_path}", flush=True)
 
-    print(f"[verify] Annotation verification report saved to {report_path}: coverage={report['annotation_coverage_pct']}%, mean_conf={report['mean_confidence']}", flush=True)
+    if flagged_tiles:
+        _save_grid(flagged_tiles, flagged_grid_path)
+        print(f"[verify] Saved flagged review montage to {flagged_grid_path}", flush=True)
+
+    print(
+        f"[verify] Report saved to {report_path}: coverage={report['annotation_coverage_pct']}%, "
+        f"mean_conf={report['mean_confidence']}",
+        flush=True,
+    )
     return report
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Scrape exercise images with Playwright & auto-label with Grounding DINO.")
+    parser = argparse.ArgumentParser(description="Scrape licensed exercise images with Playwright & auto-label via Grounding DINO.")
     parser.add_argument("--images-dir", default="data/images", help="Directory to store scraped images.")
     parser.add_argument("--output-json", default="data/annotations.json", help="Output COCO JSON path.")
-    parser.add_argument("--target-count", type=int, default=165, help="Target number of scraped images (>=150).")
+    parser.add_argument("--target-count", type=int, default=175, help="Target number of scraped images (>=150).")
     parser.add_argument("--min-edge", type=int, default=800, help="Minimum long-edge pixel resolution.")
+    parser.add_argument("--per-query-cap", type=int, default=28, help="Max images per exercise category.")
     parser.add_argument("--extra-dir", default="", help="Optional local dataset directory (e.g. Kaggle VHM) to sample.")
     parser.add_argument("--extra-count", type=int, default=0, help="Max extra images to sample from --extra-dir.")
     parser.add_argument("--box-threshold", type=float, default=0.28, help="Grounding DINO box confidence threshold.")
-    parser.add_argument("--force-scrape", action="store_true", help="Ignore cached images and scrape fresh.")
+    parser.add_argument("--force-scrape", action="store_true", help="Clear cached images and run fresh Playwright scrape.")
     args = parser.parse_args()
 
     image_dir = Path(args.images_dir)
@@ -488,6 +732,7 @@ def main() -> None:
         out_dir=image_dir,
         target_count=args.target_count,
         min_edge=args.min_edge,
+        per_query_cap=args.per_query_cap,
         force_scrape=args.force_scrape,
     )
     if args.extra_dir:

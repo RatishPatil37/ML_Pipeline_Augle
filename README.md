@@ -1,6 +1,6 @@
 # Automated Curation, Vision Training & LLM Data Auditing
 
-An end-to-end AI engineering pipeline that scrapes high-resolution images of people exercising via **Playwright**, automatically annotates bounding boxes using **Grounding DINO** in strict **COCO JSON** format, trains a **custom from-scratch PyTorch CNN localizer** with geometry-consistent **OpenCV** affine augmentations and **TensorBoard** tracking, and audits dataset health and training metrics via a **ChromaDB RAG + Function-Calling CLI**.
+An end-to-end, security-hardened AI engineering pipeline that scrapes licensed high-resolution images of people exercising via **Playwright**, captures per-image Wikimedia license/attribution provenance, auto-annotates bounding boxes with **Grounding DINO** in strict **COCO JSON** format, trains a **custom from-scratch CoordConv + GroupNorm Residual CNN** with aspect-preserving **OpenCV** letterbox & affine augmentations and **TensorBoard** tracking, and audits dataset health, provenance, and training metrics via a **ChromaDB RAG + Function-Calling CLI** (`Gemini` primary + local `Ollama` fallback).
 
 ---
 
@@ -8,12 +8,14 @@ An end-to-end AI engineering pipeline that scrapes high-resolution images of peo
 
 | File | Description |
 | :--- | :--- |
-| `collect_and_annotate.py` | Playwright scraper (165 high-res exercise images) + Grounding DINO zero-shot COCO annotator + schema & statistical verification layer |
-| `dataset.py` | Custom `CocoExerciseDataset` with OpenCV resizing, RGB normalization, affine/flip augmentations, and numeric/visual geometry verification |
-| `train.py` | Custom from-scratch `ExerciseLocalizer` CNN (residual blocks + 4×4 spatial pooling), manual PyTorch loop, `Smooth L1 + IoU` loss, LR scheduler, early stopping, and TensorBoard logging |
-| `llm_auditor.py` | ChromaDB + `sentence-transformers` RAG pipeline with Gemini (`gemini-3.5-flash-lite`) & native local Ollama fallback and 3 Python audit tools |
-| `requirements.txt` | Exact pinned package versions tested in this environment |
-| `README.md` | Setup guide, architecture justifications, verification design, and real end-to-end logged outputs |
+| `collect_and_annotate.py` | Balanced Playwright scraper across 12 exercise sources, Wikimedia `imageinfo` license/attribution fetcher, SSRF/DoS/path-traversal guards, Grounding DINO COCO annotator, and visual verification grids |
+| `dataset.py` | Custom `CocoExerciseDataset` with path-traversal defense, aspect-preserving `letterbox_resize`, OpenCV affine/flip/photometric augmentations, instance-scoped RNG, and numeric/visual geometry verification |
+| `train.py` | Custom from-scratch `ExerciseLocalizer` CNN (CoordConv `(xx, yy)` channels, `GroupNorm` residual blocks, `1×1` projection + `8×8` spatial grid), manual PyTorch loop, `Smooth L1 + GIoU` loss, `CosineAnnealingLR`, early stopping, center-box baseline benchmark, and TensorBoard logging |
+| `llm_auditor.py` | Security-hardened ChromaDB (`all-MiniLM-L6-v2`) RAG CLI with `gemini-3.5-flash-lite` (auto-fallback to `gemini-3.1-flash-lite` / `gemini-2.5-flash-lite` and local Ollama `llama3.1:8b-instruct-q5_K_M`), prompt-injection boundaries, bounded args, and 4 deterministic Python audit tools |
+| `test_pipeline.py` | 22-case `pytest` pentest & ML regression suite (SSRF, path traversal, license checks, prompt injection, arg clamping, nested JSON parsing, COCO schema, letterbox geometry, model gradients & overfit sanity) |
+| `requirements.txt` | Exact pinned versions of all 14 tested dependencies |
+| `.env.example` | Environment variable template (`GEMINI_API_KEY`, `OLLAMA_HOST`, optional `HF_TOKEN`) |
+| `README.md` | Setup guide, architecture & security justifications, visual inspection notes, and live run logs |
 
 ---
 
@@ -26,10 +28,9 @@ pip install -r requirements.txt
 # 2. Install Playwright Chromium browser
 python -m playwright install chromium
 
-# 3. Optional: Configure LLM credentials via .env (see .env.example)
-# Copy .env.example to .env and add your GEMINI_API_KEY (for Gemini 3.5 Flash-Lite).
-# Fallback (local Ollama — no paid API key required):
-#   Ensure Ollama is running on http://localhost:11434 (e.g. llama3.1:8b-instruct-q5_K_M)
+# 3. Configure LLM credentials via .env (optional; Ollama works locally with zero keys)
+# Copy .env.example to .env and set GEMINI_API_KEY=...
+# Local fallback uses Ollama on http://localhost:11434 (e.g. llama3.1:8b-instruct-q5_K_M)
 ```
 
 ---
@@ -37,145 +38,149 @@ python -m playwright install chromium
 ## End-to-End Execution Commands
 
 ```bash
-# Phase 1: Scrape >=150 high-res exercise images, auto-label with Grounding DINO, validate & verify COCO JSON
-python collect_and_annotate.py --target-count 165 --min-edge 800 --images-dir data/images --output-json data/annotations.json
+# Phase 1: Fresh Playwright scrape across balanced exercise categories + license provenance + Grounding DINO COCO JSON
+python collect_and_annotate.py --force-scrape --target-count 180 --min-edge 800 --per-query-cap 20 --images-dir data/images --output-json data/annotations.json
 
-# Phase 1.4: Verify OpenCV resize & affine corner geometry + save before/after overlay
+# Phase 1.4: Verify OpenCV letterbox & affine corner geometry + save before/after overlay
 python dataset.py --annotations data/annotations.json --images data/images --overlay runs/geometry_check.png
 
-# Phase 2: Train custom from-scratch CNN localizer with TensorBoard & JSONL logging
-python train.py --annotations data/annotations.json --images data/images --output runs/exercise --epochs 8 --batch-size 8
+# Phase 2: Train custom from-scratch CoordConv CNN localizer with TensorBoard & JSONL logging
+python train.py --annotations data/annotations.json --images data/images --output runs/exercise --epochs 18 --batch-size 8 --patience 6
 
-# Optional: Launch TensorBoard to inspect scalar curves and per-epoch augmented sample images
+# Optional: Inspect TensorBoard scalars and per-epoch train/val bounding-box overlays
 tensorboard --logdir runs/exercise
 
-# Phase 3: Run Agentic RAG Data Auditor (two distinct tool-call demo scenarios or interactive CLI)
-python llm_auditor.py --annotations data/annotations.json --metrics runs/exercise/metrics.jsonl --demo
+# Phase 3: Run Agentic RAG Data Auditor (Gemini primary or local Ollama fallback)
+python llm_auditor.py --annotations data/annotations.json --metrics runs/exercise/metrics.jsonl --provider gemini --demo
+python llm_auditor.py --annotations data/annotations.json --metrics runs/exercise/metrics.jsonl --provider ollama --demo
+
+# Automated Pentest & ML Regression Suite
+python -m pytest -v test_pipeline.py
 ```
 
 ---
 
-## Architecture & Engineering Justifications
+## Architecture, ML & Security Design
 
 ### 1. Custom From-Scratch CNN (`ExerciseLocalizer` in `train.py`)
-- **No off-the-shelf backbone:** Built completely from scratch without ResNet, MobileNet, or pre-trained weights.
-- **Depth & Kernel Sizes:** Four sequential downsampling stages (`3 → 32 → 64 → 128 → 256` channels) using `3×3` stride-2 convolutions (`BatchNorm2d` + `ReLU`) followed by a custom `ResidualBlock` at each scale. At `256×256` input resolution, 4 stride-2 stages produce a `16×16` feature map with sufficient receptive field to span full human poses while keeping CPU/edge training fast (<1M–2M params suited to ~165 images without severe overfitting).
-- **Skip Connections:** Each stage includes an identity residual connection (`out = relu(bn2(conv2(relu(bn1(conv1(x))))) + x)`), stabilizing gradient backpropagation across 8 convolutional layers.
-- **Spatial Pooling (`4×4`) vs. Global Pooling (`1×1`):** Global `AdaptiveAvgPool2d(1)` destroys all `(x, y)` spatial information before regression. Using `AdaptiveAvgPool2d((4, 4))` preserves a coarse `4×4` spatial grid (`256 × 4 × 4 = 4096` features) so the linear head (`4096 → 128 → 4`) can accurately localize where the person stands in the frame, followed by `Sigmoid` and coordinate ordering (`min/max`) to guarantee valid `[x1, y1, x2, y2]` boxes in `[0, 1]`.
-- **Custom Loss, Scheduler & Early Stopping:** Hybrid `Smooth L1 + (1 - IoU)` loss balances smooth coordinate gradients (even when boxes do not overlap initially) with direct scale-invariant overlap optimization. Paired with `ReduceLROnPlateau` (`factor=0.5, patience=1`) and validation-loss early stopping (`patience=3`).
+- **No off-the-shelf backbone:** Implemented completely from scratch without ResNet, MobileNet, or pre-trained weights.
+- **CoordConv Spatial Channels:** Prepends normalized meshgrid coordinates `(xx, yy) ∈ [-1, 1]` to RGB inputs (`5` input channels) so spatial convolutions explicitly encode absolute position alongside visual features.
+- **Depth, `GroupNorm` & Skip Connections:** Four stride-2 `3×3` convolutional stages (`5 → 32 → 64 → 128 → 256` channels), each followed by a two-convolution `ResidualBlock` with identity skip connections. We use `GroupNorm(8, C)` instead of `BatchNorm2d` because small-batch training (`batch_size=8` on `124` images) causes noisy batch statistics and train/eval running-mean drift; `GroupNorm` is batch-size invariant and boosted small-batch convergence cleanly.
+- **`1×1` Projection + `8×8` Spatial Grid:** Instead of flattening `256 × 4 × 4 = 4,096` channels directly into a dense head, a `1×1` conv compresses `256 → 48` channels before `AdaptiveAvgPool2d((8, 8))` (`3,072 → 128 → 4`), preserving `4×` higher spatial grid resolution while reducing overfitting.
+- **`Smooth L1 + GIoU` Loss & Cosine Annealing:** Generalized IoU provides smooth gradients even when predicted and ground-truth boxes do not overlap initially. Trained with `AdamW(lr=1.5e-3)`, `CosineAnnealingLR`, gradient clipping (`max_norm=5.0`), validation early stopping, and an explicit center-box baseline benchmark (`[0.15, 0.15, 0.85, 0.85]`).
 
 ### 2. Geometry-Consistent OpenCV Pipeline (`dataset.py`)
-- Images are resized to `256×256`, optionally horizontally flipped (`p=0.5`) and transformed via `cv2.getRotationMatrix2D` + `cv2.warpAffine` (rotation `±10°`, scale `0.92–1.08`, translation `±4%`).
-- Rather than transforming `[x, y, w, h]` naively, all **four bounding-box corners** are projected through the exact same scaling, horizontal flip (`x' = size - x`), and `cv2.transform(corners, M)` affine matrix, then enclosed via axis-aligned `min/max` bounds and clipped to `[0, size]`.
-- Images are normalized channel-wise with ImageNet mean/std, with `denormalize_image()` provided for TensorBoard image visualization.
+- **Aspect-Preserving Letterbox Resize:** Scales images uniformly to fit `256×256` with neutral gray padding `(114, 114, 114)` (`letterbox_resize`) instead of squashing portrait/panoramic frames into squares, transforming all four bounding-box corners identically.
+- **Seeded Affine & Photometric Augmentations:** Applies horizontal flip (`p=0.5`), rotation (`±10°`), scale (`0.92–1.08`), translation (`±4%`), and mild brightness/contrast jitter (`cv2.convertScaleAbs`) using an instance-scoped `np.random.default_rng(seed)`.
 
-### 3. Multi-Layer Verification Pipeline
-1. **COCO Schema & Bounds Validator (`validate_coco_json`):** Enforces unique IDs, referential integrity, `iscrowd == 0`, `area == w * h`, and strict pixel bounds (`0 <= x, x+w <= W`, `0 <= y, y+h <= H`).
-2. **Annotation Quality Audit (`verify_annotations`):** Computes annotation coverage %, confidence score statistics, aspect-ratio outliers (`h/w < 0.2` or `> 6.0`), `<1%` area outliers, writes `data/verification_report.json`, and saves a 3×3 annotated visual grid (`runs/annotation_verification_grid.jpg`).
-3. **Geometry Check (`dataset.py`):** Runs a numeric assertion on a known affine translation and renders a side-by-side before/after augmentation overlay (`runs/geometry_check.png`).
-4. **Checkpoint Verification (`train.py`):** Reloads `runs/exercise/best.pt` post-training and re-evaluates validation IoU against the recorded metric.
-
-### 4. Agentic RAG Auditor (`llm_auditor.py`)
-- **Chunking & Retrieval:** Indexes `coco:summary`, batches of 25 images (`coco:images:001-025`, ...), and per-epoch records (`metrics:epoch:01`, ...) into an in-memory **ChromaDB** collection embedded with `sentence-transformers/all-MiniLM-L6-v2`.
-- **LLM & Fallback:** Uses **Google Gemini (`gemini-3.5-flash-lite`)** when `GEMINI_API_KEY` / `GOOGLE_API_KEY` is configured, and automatically falls back to **local Ollama (`/api/chat`, e.g. `llama3.1:8b-instruct-q5_K_M`)** with zero paid API keys required.
-- **Deterministic Python Tools:**
-  - `find_small_bboxes(threshold_pct)`: computes exact pixel-area percentages `(w*h)/(W*H)*100` from COCO JSON.
-  - `check_annotation_health()`: compares image vs. annotation IDs, checks bounds, low-confidence labels, aspect outliers, and category/tag distributions.
-  - `get_training_summary()`: summarizes epoch progression and best validation checkpoints from `metrics.jsonl`.
+### 3. Provenance, Verification & Pentest Hardening
+- **Provenance & Open Licenses (`collect_and_annotate.py`):** Fetches per-file `LicenseShortName`, `LicenseUrl`, `Artist`, and `descriptionurl` via Wikimedia Commons `imageinfo` API, rejecting unlicensed files and building a full COCO `licenses` table (`0` `local://` entries).
+- **SSRF, DoS & Path Traversal Guards:** Enforces `https://` + `*.wikimedia.org` allowlist (blocking raw IPs, `file://`, and embedded credentials), `15 MB` streaming byte limit, `36 MP` `Image.MAX_IMAGE_PIXELS` decompression-bomb cap, and canonical `resolve_safe_image_path()` checks in both validator and PyTorch `Dataset`.
+- **LLM Auditor Security (`llm_auditor.py`):** Sanitizes untrusted metadata, wraps retrieved RAG chunks in `<untrusted_dataset_context>` delimiters, clamps finite tool arguments (`threshold_pct ∈ [0.01, 100.0]`, `min_confidence ∈ [0.0, 1.0]`, allowlisted `metric_name`), and uses `json.JSONDecoder.raw_decode` for nested JSON tool calls.
 
 ---
 
 ## Real End-to-End Run Outputs
 
-### Phase 1: Playwright Collection, Grounding DINO Auto-Labeling & Verification (`collect_and_annotate.py`)
+### Phase 1: Fresh Playwright Scrape, License Provenance & Grounding DINO (`collect_and_annotate.py --force-scrape`)
 
 ```text
-[scrape] Found 165 cached high-res images; skipping scrape.
+[scrape] Launching Playwright across 12 exercise sources (target=180, per_category_cap=20, min_edge=800px)...
+[scrape] Weight_training: discovered 40 candidate files
+[scrape] Stretching: discovered 40 candidate files
+[scrape] Calisthenics: discovered 40 candidate files
+[scrape] Pilates: discovered 40 candidate files
+[scrape] Gymnastics: discovered 40 candidate files
+[scrape] CrossFit: discovered 40 candidate files
+[scrape] Push-ups: discovered 40 candidate files
+[scrape] Kettlebells: discovered 40 candidate files
+[scrape] Aerobics: discovered 40 candidate files
+[scrape] Physical_exercise: discovered 40 candidate files
+[scrape] Yoga: discovered 12 candidate files
+[scrape] Running: discovered 0 candidate files
+[scrape] Fetching license & attribution metadata for 412 candidates...
+[scrape] Downloading 352 license-verified candidates...
+[scrape] Finished with 165 unique high-res images. Counts={'Weight_training': 15, 'Stretching': 20, 'Calisthenics': 20, 'Pilates': 20, 'Gymnastics': 20, 'CrossFit': 13, 'Push-ups': 12, 'Kettlebells': 11, 'Aerobics': 9, 'Physical_exercise': 13, 'Yoga': 12}
 [annotate] Loading models\grounding-dino-tiny on cpu (batch_size=4)...
-Auto-labeling: 100%|██████████| 165/165 [02:38<00:00,  1.04it/s]
-[validate] COCO JSON valid: 165 images, 154 annotations, 1 categories.
+Auto-labeling: 100%|██████████| 165/165 [03:32<00:00,  1.29s/it]
+[validate] COCO JSON valid: 165 images, 155 annotations, 1 categories.
 [verify] Saved 3x3 visual verification montage to runs\annotation_verification_grid.jpg
-[verify] Annotation verification report saved to data\verification_report.json: coverage=93.33%, mean_conf=0.5791
-[done] Saved COCO JSON to data\annotations.json (skipped 11 images with no person detection).
+[verify] Saved flagged review montage to runs\flagged_review_grid.jpg
+[verify] Report saved to data\verification_report.json: coverage=93.94%, mean_conf=0.568
+[done] Saved COCO JSON to data\annotations.json (skipped 10 images with no person detection).
 ```
 
-- **Scraped high-res images:** 165 unique SHA-256 deduplicated images (`min_edge >= 800px`)
-- **Valid COCO annotations:** 154 (`person`, `iscrowd=0`, `coverage=93.33%`, `mean_conf=0.5791`)
-- **Verification findings (`data/verification_report.json`):** 11 unannotated images, 0 out-of-bounds boxes, 7 low-confidence labels (`< 0.35`), 1 aspect-ratio outlier, 8 small boxes (`< 1%` image area)
+- **Provenance & Licenses (165 images, 0 `local://`):** `Public domain: 56`, `CC BY-SA 4.0: 53`, `CC BY 2.0: 18`, `CC0: 10`, `CC BY-SA 3.0: 10`, `CC BY 4.0: 6`, `CC BY 3.0: 4`, `CC BY-SA 2.0: 4`, `CC BY-SA 2.5: 4`.
+- **Visual Inspection (`runs/annotation_verification_grid.jpg` & `runs/flagged_review_grid.jpg`):**
+  - Clean verification grid confirms accurate person boxes across squats, stretching, gymnastics, kettlebells, and push-ups.
+  - Flagged review grid surfaced 6 low-confidence (`<0.35`), 1 aspect-ratio outlier, and 12 `<1%` area boxes: distant athletes in wide outdoor parks/arenas (`id=34, 44, 51, 54, 55`) are valid small detections, while `id=4` (isolated squat bar, `conf=0.2855`) and `id=45` (empty outdoor gym bars, `conf=0.3459`) are false positives documented transparently in `data/verification_report.json`.
 
-### Phase 1.4: OpenCV Geometry Verification (`dataset.py`)
+### Phase 1.4: OpenCV Letterbox & Affine Geometry Verification (`dataset.py`)
 
 ```text
-[geometry] Numeric affine corner transformation check PASSED.
+[geometry] Numeric letterbox & affine corner transformation check PASSED.
 [geometry] Saved before/after overlay to runs/geometry_check.png
 ```
 
-### Phase 2: Custom CNN Training & TensorBoard Logging (`train.py`)
+### Phase 2: Custom CoordConv CNN Training & TensorBoard (`train.py`)
 
 ```text
-[train] Device=cpu, train=124, val=30, epochs=6
-{"epoch": 1, "train_loss": 0.65534, "val_loss": 0.7453, "val_iou": 0.30097, "lr": 0.001}
-{"epoch": 2, "train_loss": 0.61311, "val_loss": 0.76095, "val_iou": 0.29407, "lr": 0.001}
-{"epoch": 3, "train_loss": 0.61589, "val_loss": 0.76092, "val_iou": 0.29406, "lr": 0.001}
-{"epoch": 4, "train_loss": 0.5998, "val_loss": 0.71251, "val_iou": 0.32466, "lr": 0.0005}
-{"epoch": 5, "train_loss": 0.59388, "val_loss": 0.69448, "val_iou": 0.33954, "lr": 0.0005}
-{"epoch": 6, "train_loss": 0.59658, "val_loss": 0.72823, "val_iou": 0.3135, "lr": 0.0005}
-[verify] Reloaded best.pt (epoch 5): verified val_iou=0.33954 (recorded=0.33954)
-[train] Finished. Best val_loss=0.69448. Checkpoint saved to runs\exercise\best.pt
+[train] Device=cpu, params=2,364,356, train=124, val=31, epochs=18, baseline_val_iou=0.31661
+{"epoch": 1, "train_loss": 0.85102, "val_loss": 0.77798, "val_iou": 0.31851, "baseline_val_iou": 0.31661, "lr": 0.0015}
+...
+{"epoch": 10, "train_loss": 0.69486, "val_loss": 0.73237, "val_iou": 0.34202, "baseline_val_iou": 0.31661, "lr": 0.000755}
+{"epoch": 14, "train_loss": 0.69207, "val_loss": 0.7233, "val_iou": 0.34877, "baseline_val_iou": 0.31661, "lr": 0.0002761}
+...
+{"epoch": 18, "train_loss": 0.67358, "val_loss": 0.73394, "val_iou": 0.33792, "baseline_val_iou": 0.31661, "lr": 2.13e-05}
+[verify] Reloaded best.pt (epoch 14): verified val_iou=0.34877 (recorded=0.34877, baseline=0.31661)
+[train] Finished. Best val_loss=0.72330. Checkpoint saved to runs\exercise\best.pt
 ```
 
-TensorBoard event verification:
+TensorBoard verification:
 ```text
-scalars: ['loss/train', 'loss/val', 'metrics/val_iou', 'lr']
-images: ['augmented_sample_with_boxes'] steps: 4
+scalars: ['loss/train', 'loss/val', 'metrics/val_iou', 'metrics/baseline_val_iou', 'lr']
+images: ['augmented_sample_with_boxes', 'val_sample_with_boxes']
 ```
 
 ### Phase 3: Agentic RAG Data Auditor Demo (`llm_auditor.py --demo`)
 
-Verified with both **Google Gemini (`gemini-3.5-flash-lite`)** (primary) and **local Ollama (`llama3.1:8b-instruct-q5_K_M`)** (offline fallback):
+Executed cleanly on **both** `--provider gemini` (`gemini-3.5-flash-lite` with automatic `gemini-3.1-flash-lite` fallback during a transient 503 spike) and `--provider ollama` (`llama3.1:8b-instruct-q5_K_M`):
 
 ```text
-[auditor] Indexed 15 chunks into ChromaDB.
+[auditor] Indexed 27 chunks into ChromaDB.
 
-=== Demo Scenario 1 ===
-Question: "Are any bounding boxes unusually small (under 1% of image area, i.e. threshold_pct=1.0), and what are the smallest 5 boxes?"
-Provider/Model: gemini / gemini-3.5-flash-lite (also verified on ollama / llama3.1:8b-instruct-q5_K_M)
-Retrieved Chunks: ["coco:images:126-150", "coco:images:151-165", "coco:images:101-125", "coco:images:026-050"]
-Tool Call: find_small_bboxes(threshold_pct=1) -> total_annotations=154, small_bbox_count=8
-Answer:
-  8 bounding boxes are under 1% of image area. Smallest 5:
-  1. image_id=146 (exercise_0146.jpg): 2181.42 / 2176000 px (0.1002%)
-  2. image_id=143 (exercise_0143.jpg): 4740.69 / 2176000 px (0.2179%)
-  3. image_id=157 (exercise_0157.jpg): 3409.10 / 970240 px (0.3514%)
-  4. image_id=127 (exercise_0127.jpg): 5708.27 / 1081600 px (0.5278%)
-  5. image_id=134 (exercise_0134.jpg): 7204.60 / 1100800 px (0.6545%)
+=== Demo Scenario 1 (Gemini: gemini-3.5-flash-lite & Ollama: llama3.1:8b-instruct-q5_K_M) ===
+Retrieved Chunks: ["coco:images:026-050", "coco:images:051-075", "coco:images:076-100", "coco:images:001-025"]
+Tool Call: find_small_bboxes(threshold_pct=1) -> total_annotations=155, small_bbox_count=12
+Smallest 5:
+  1. exercise_0034.jpg (id=34): 1189.8 / 1228800 px (0.0968%)
+  2. exercise_0051.jpg (id=51): 2274.45 / 2176000 px (0.1045%)
+  3. exercise_0054.jpg (id=54): 3104.73 / 2176000 px (0.1427%)
+  4. exercise_0055.jpg (id=55): 4315.41 / 2176000 px (0.1983%)
+  5. exercise_0085.jpg (id=85): 2729.79 / 1080320 px (0.2527%)
 
-=== Demo Scenario 2 ===
-Question: "Verify the dataset annotation health (pass min_confidence=0.35): how many unannotated images, out-of-bounds boxes, low-confidence labels, and source category counts exist?"
-Provider/Model: gemini / gemini-3.5-flash-lite
-Retrieved Chunks: ["coco:summary", "coco:images:026-050", "coco:images:126-150", "coco:images:101-125"]
-Tool Call: check_annotation_health(min_confidence=0.35) -> total_images=165, total_annotations=154
-Answer:
-  - Unannotated images: 11 (IDs: [4, 9, 20, 21, 100, 142, 144, 145, 147, 149, 156])
-  - Out-of-bounds boxes: 0
-  - Low-confidence labels (<0.35): 7 (IDs: [19, 68, 74, 127, 143, 146, 148])
-  - Categories/tags: person=154 | Weight_training=114, Calisthenics=46, cached=5
+=== Demo Scenario 2 (Gemini: gemini-3.1-flash-lite & Ollama: llama3.1:8b-instruct-q5_K_M) ===
+Retrieved Chunks: ["coco:summary", "coco:images:076-100", "coco:images:151-165", "coco:images:051-075"]
+Tool Call: check_annotation_health(min_confidence=0.35)
+Result: 165 images, 155 annotations, 10 unannotated IDs ([50, 52, 53, 72, 75, 90, 95, 123, 124, 127]),
+        0 out-of-bounds, 6 low-confidence (<0.35: [4, 34, 36, 45, 73, 154]), 1 aspect outlier, mean_score=0.568.
 
-=== Demo Scenario 3 ===
-Question: "How did the custom CNN training perform across epochs (best val_loss, best val_iou, and learning rate progression)?"
-Provider/Model: gemini / gemini-3.5-flash-lite
-Retrieved Chunks: ["metrics:epoch:02", "metrics:epoch:03", "metrics:epoch:01", "metrics:epoch:06"]
-Tool Call: get_training_summary(metric_name="val_loss")
-Answer:
-  - Best val_loss: 0.69448 (Epoch 5)
-  - Best val_iou: 0.33954 (Epoch 5)
-  - LR progression: 0.001 (Epochs 1–3) -> 0.0005 (Epochs 4–6 via ReduceLROnPlateau)
+=== Demo Scenario 3 (Gemini: gemini-3.5-flash-lite & Ollama: llama3.1:8b-instruct-q5_K_M) ===
+Retrieved Chunks: ["metrics:summary", "metrics:epoch:13", "metrics:epoch:11", "metrics:epoch:14"]
+Tool Calls: get_license_and_provenance_summary() + get_training_summary(metric_name="val_loss")
+Result: 165 HTTPS URLs (0 local://), 9 open licenses, Epoch 14 best val_loss=0.7233, best val_iou=0.34877
+        (exceeding center-box baseline 0.31661 by +0.03216).
+```
+
+### Automated Pentest & Regression Suite (`python -m pytest -v test_pipeline.py`)
+
+```text
+22 passed, 1 warning in 24.58s
 ```
 
 ---
 
-## Known Limitations & Notes
+## Known Limitations
 
-- Training ran on CPU for 6 epochs (`train=124, val=30`) on a 154-sample single-box dataset, reaching `val_iou=0.33954`. Longer training or GPU acceleration would improve localization precision further.
-- For images containing multiple people (e.g. group calisthenics), the auto-labeling pipeline keeps the single highest-confidence primary person box per image; the remaining 11 images where Grounding DINO returned no box above threshold (`0.25`) are preserved in `data/annotations.json` without fabricated labels and surfaced cleanly by the RAG auditor.
-
+- Training ran on CPU (`124` training / `31` validation samples across `11` diverse exercise categories) for 18 epochs, improving from `0.31851` to `0.34877` `val_iou` (`+0.03216` over the `0.31661` center-box baseline). Predicting a single `[x1, y1, x2, y2]` box from scratch on 124 diverse multi-person/outdoor scenes has an inherent ceiling compared to multi-box detectors or GPU-scaled datasets.
+- Grounding DINO keeps the single highest-confidence person box per image; the 10 frames with no detection above `0.28` are preserved in `data/skipped_annotations.json` without synthetic negative labels.

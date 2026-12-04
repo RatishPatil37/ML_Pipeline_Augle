@@ -1,57 +1,52 @@
 [
   {
-    "image_id": 4,
-    "file_name": "exercise_0004.jpg",
+    "image_id": 50,
+    "file_name": "exercise_0050.jpg",
     "reason": "no_person_detected"
   },
   {
-    "image_id": 9,
-    "file_name": "exercise_0009.jpg",
+    "image_id": 52,
+    "file_name": "exercise_0052.jpg",
     "reason": "no_person_detected"
   },
   {
-    "image_id": 20,
-    "file_name": "exercise_0020.jpg",
+    "image_id": 53,
+    "file_name": "exercise_0053.jpg",
     "reason": "no_person_detected"
   },
   {
-    "image_id": 21,
-    "file_name": "exercise_0021.jpg",
+    "image_id": 72,
+    "file_name": "exercise_0072.jpg",
     "reason": "no_person_detected"
   },
   {
-    "image_id": 100,
-    "file_name": "exercise_0100.jpg",
+    "image_id": 75,
+    "file_name": "exercise_0075.jpg",
     "reason": "no_person_detected"
   },
   {
-    "image_id": 142,
-    "file_name": "exercise_0142.jpg",
+    "image_id": 90,
+    "file_name": "exercise_0090.jpg",
     "reason": "no_person_detected"
   },
   {
-    "image_id": 144,
-    "file_name": "exercise_0144.jpg",
+    "image_id": 95,
+    "file_name": "exercise_0095.jpg",
     "reason": "no_person_detected"
   },
   {
-    "image_id": 145,
-    "file_name": "exercise_0145.jpg",
+    "image_id": 123,
+    "file_name": "exercise_0123.jpg",
     "reason": "no_person_detected"
   },
   {
-    "image_id": 147,
-    "file_name": "exercise_0147.jpg",
+    "image_id": 124,
+    "file_name": "exercise_0124.jpg",
     "reason": "no_person_detected"
   },
   {
-    "image_id": 149,
-    "file_name": "exercise_0149.jpg",
-    "reason": "no_person_detected"
-  },
-  {
-    "image_id": 156,
-    "file_name": "exercise_0156.jpg",
+    "image_id": 127,
+    "file_name": "exercise_0127.jpg",
     "reason": "no_person_detected"
   }
 ]
