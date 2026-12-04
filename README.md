@@ -132,12 +132,14 @@ images: ['augmented_sample_with_boxes'] steps: 4
 
 ### Phase 3: Agentic RAG Data Auditor Demo (`llm_auditor.py --demo`)
 
+Verified with both **Google Gemini (`gemini-3.5-flash-lite`)** (primary) and **local Ollama (`llama3.1:8b-instruct-q5_K_M`)** (offline fallback):
+
 ```text
 [auditor] Indexed 15 chunks into ChromaDB.
 
 === Demo Scenario 1 ===
 Question: "Are any bounding boxes unusually small (under 1% of image area, i.e. threshold_pct=1.0), and what are the smallest 5 boxes?"
-Provider/Model: ollama / llama3.1:8b-instruct-q5_K_M
+Provider/Model: gemini / gemini-3.5-flash-lite (also verified on ollama / llama3.1:8b-instruct-q5_K_M)
 Retrieved Chunks: ["coco:images:126-150", "coco:images:151-165", "coco:images:101-125", "coco:images:026-050"]
 Tool Call: find_small_bboxes(threshold_pct=1) -> total_annotations=154, small_bbox_count=8
 Answer:
@@ -150,9 +152,9 @@ Answer:
 
 === Demo Scenario 2 ===
 Question: "Verify the dataset annotation health (pass min_confidence=0.35): how many unannotated images, out-of-bounds boxes, low-confidence labels, and source category counts exist?"
-Provider/Model: ollama / llama3.1:8b-instruct-q5_K_M
+Provider/Model: gemini / gemini-3.5-flash-lite
 Retrieved Chunks: ["coco:summary", "coco:images:026-050", "coco:images:126-150", "coco:images:101-125"]
-Tool Call: check_annotation_health(min_confidence="0.35") -> total_images=165, total_annotations=154
+Tool Call: check_annotation_health(min_confidence=0.35) -> total_images=165, total_annotations=154
 Answer:
   - Unannotated images: 11 (IDs: [4, 9, 20, 21, 100, 142, 144, 145, 147, 149, 156])
   - Out-of-bounds boxes: 0
@@ -161,9 +163,9 @@ Answer:
 
 === Demo Scenario 3 ===
 Question: "How did the custom CNN training perform across epochs (best val_loss, best val_iou, and learning rate progression)?"
-Provider/Model: ollama / llama3.1:8b-instruct-q5_K_M
+Provider/Model: gemini / gemini-3.5-flash-lite
 Retrieved Chunks: ["metrics:epoch:02", "metrics:epoch:03", "metrics:epoch:01", "metrics:epoch:06"]
-Tool Call: get_training_summary(metric_name="val_loss" / "val_iou" / "lr")
+Tool Call: get_training_summary(metric_name="val_loss")
 Answer:
   - Best val_loss: 0.69448 (Epoch 5)
   - Best val_iou: 0.33954 (Epoch 5)

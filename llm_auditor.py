@@ -340,19 +340,26 @@ def run_gemini_agent(
         "alongside exact tool outputs."
     )
 
+    tool_trace: list[dict[str, Any]] = []
+
     def find_small_bboxes(threshold_pct: float = 1.0) -> dict[str, Any]:
         """Find COCO bounding boxes whose area is below threshold_pct (0-100 scale, e.g. 1.0 for 1%)."""
-        return tools.find_small_bboxes(threshold_pct)
+        out = tools.find_small_bboxes(threshold_pct)
+        tool_trace.append({"tool": "find_small_bboxes", "args": {"threshold_pct": threshold_pct}, "output": out})
+        return out
 
     def check_annotation_health(min_confidence: float = 0.35) -> dict[str, Any]:
         """Check missing annotations, bounds, low-confidence labels, and category balance."""
-        return tools.check_annotation_health(min_confidence)
+        out = tools.check_annotation_health(min_confidence)
+        tool_trace.append({"tool": "check_annotation_health", "args": {"min_confidence": min_confidence}, "output": out})
+        return out
 
     def get_training_summary(metric_name: str = "val_loss") -> dict[str, Any]:
         """Summarize training and validation metrics across epochs."""
-        return tools.get_training_summary(metric_name)
+        out = tools.get_training_summary(metric_name)
+        tool_trace.append({"tool": "get_training_summary", "args": {"metric_name": metric_name}, "output": out})
+        return out
 
-    tool_trace: list[dict[str, Any]] = []
     fn_map = {
         "find_small_bboxes": find_small_bboxes,
         "check_annotation_health": check_annotation_health,
